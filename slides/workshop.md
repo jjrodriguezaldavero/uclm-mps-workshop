@@ -119,7 +119,7 @@ Solving an elastic plate for all load positions at once with our method, interac
 :::
 
 ::: overlay {#div1-sub type="markdown" x="8.5" y="61" w="41" h="14" z="10" font-size="0.95em" color="#475569"}
-*From $2^n$ quantum amplitudes to compressed classical numerics*
+*From $2^n$ quantum amplitudes to $n$ qubits and their classical tensor-network representation*
 :::
 
 ::: overlay {#div1-img type="image" x="53" y="0" w="47" h="100" z="1"}
@@ -207,8 +207,10 @@ Draw the $2^n$ amplitudes $\psi_{s_1\dots s_n}$ as an **$n$-leg tensor** (one le
 
 The singular values $\lambda_\alpha$ quantify the **entanglement** across the cut:
 
-- **Unentangled (product state):** a single nonzero $\lambda_1$ ($\chi_k = 1$)
-- **Weakly entangled:** $\lambda_\alpha$ decays rapidly (small effective rank $\chi_k$)
+- **Unentangled (product state):** a single nonzero $\lambda_1$\
+($\chi_k = 1$)
+- **Weakly entangled:** $\lambda_\alpha$ decays rapidly\
+(small effective rank $\chi_k$)
 - **Strongly entangled:** flat spectrum, $\chi_k \sim 2^{n/2}$
 :::
 
@@ -231,14 +233,19 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 \psi_{s_1\dots s_n} = \sum_{\alpha} A^{(1)}_{s_1,\alpha_1} A^{(2)}_{\alpha_1,s_2,\alpha_2} \cdots A^{(n)}_{\alpha_{n-1},s_n}
 \]
 
-- **Memory:** $2^n \to \mathcal{O}(n\,\chi^2)$ ($n=50, \chi=100$: **8 MB** vs. **18 PB**)
-- **Born in quantum physics:** **DMRG** [@white1992] has simulated weakly entangled quantum systems for decades
-- **Real physical bridge:** every MPS can be prepared on a quantum register with sequential local gates
-- **Honest framing:** a classical **heuristic** capturing polylogarithmic scaling for "weakly quantum" problems
+- **Memory:** $2^n \to \mathcal{O}(n\,\chi^2)$\
+($n=50, \chi=100$: **18 PB** $\to$ **8 MB**)
+- **Born in quantum physics:** **DMRG (1992)** [@white1992] has simulated weakly entangled quantum systems (e.g. 1D spin chains) for decades
+- **Natural bridge to quantum computing:** every MPS can be prepared on a quantum register with sequential local gates
+- **Classical heuristic:** captures polylogarithmic scaling for "weakly quantum" problems
 :::
 
 ::: right
 ![](figures/mps_qtt_diagram.svg){fit=contain}
+:::
+
+::: footer
+[1] Verstraete et al., *Adv. Phys.* 57 (2008) · [2] Oseledets, *SIAM J. Sci. Comput.* 33 (2011) · [3] White, *Phys. Rev. Lett.* 69 (1992)
 :::
 
 ::: notes
@@ -291,6 +298,10 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
 
 ::: right
 ![](figures/quantics_dyadic.svg){fit=contain}
+:::
+
+::: footer
+[4] Khoromskij, *Constr. Approx.* 34 (2011) · [5] García-Ripoll, *Quantum* 5, 431 (2021)
 :::
 
 ::: notes
@@ -349,6 +360,10 @@ MPS + MPO form a **compressed linear-algebra framework** [@garcia2026]: SVD trun
 ![](figures/qtt_operations.svg){fit=contain}
 :::
 
+::: footer
+[6] García-Molina et al., *SeeMPS*, arXiv:2601.16734 (2026) · Diagrams: Rodríguez-Aldavero et al., arXiv:2611.06552 (2026)
+:::
+
 ::: notes
 [2:00] Storing a function as an MPS is only useful if we can compute with it without ever decompressing. Linear operators become Matrix-Product Operators—MPOs—shown in panel (b) with input legs s_k and output legs t_k. Sums, elementwise products, matrix-vector contractions, and Kronecker products all act directly on the cores. Because bond dimensions grow after each operation, we apply SVD truncation with a chosen tolerance epsilon. Think of it as finite-precision linear algebra: lower accuracy needs a smaller bond dimension and runs much faster, while pushing precision all the way down eventually approaches dense-vector cost.
 :::
@@ -392,6 +407,10 @@ print(psi.max_bond_dimension(), "->",
 
 ::: bottom-right
 ![](figures/dmrg_sweep.svg){fit=contain}
+:::
+
+::: footer
+[3] White, *PRL* 69 (1992) · [6] García-Molina et al., arXiv:2601.16734 (2026) · [7] Oseledets & Tyrtyshnikov, *LAA* 432 (2010) · [8] Dolgov & Savostyanov, *SISC* 36 (2014)
 :::
 
 ::: notes
