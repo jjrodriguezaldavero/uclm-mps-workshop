@@ -1,6 +1,6 @@
 ---
 title: "Quantum-Inspired Numerical Methods for Computational Mechanics"
-subtitle: "From Quantum States to Parametric PDEs with Tensor Networks"
+subtitle: "From Quantum States to Linear Elasticity PDEs with Tensor Networks"
 author: Juan José Rodríguez-Aldavero
 event: UCLM Solid Mechanics Seminar · Online Workshop
 aspect-ratio: "16:9"
@@ -11,3 +11,44 @@ assets:
 defaults:
   footer: "Quantum-Inspired Numerical Methods · UCLM Workshop"
 ---
+
+# Title {.layout-free}
+
+::: overlay {#bg type="image" x="0" y="0" w="100" h="100" z="-1" locked="true"}
+![](figures/title_bg.png){fit=cover}
+:::
+
+::: overlay {#logo-quarc type="image" x="21" y="4" w="16" h="9" z="10"}
+![](figures/logo_quarc.svg){fit=contain}
+:::
+
+::: overlay {#logo-urjc type="image" x="42" y="4" w="16" h="9" z="10"}
+![](figures/logo_urjc.png){fit=contain}
+:::
+
+::: overlay {#logo-uclm type="image" x="63" y="4" w="16" h="9" z="10"}
+![](figures/logo_uclm.png){fit=contain}
+:::
+
+::: overlay {#title-box type="markdown" x="5" y="20" w="85" h="20" z="10" font-size="0.82em"}
+# Quantum-Inspired Numerical Methods for Computational Mechanics
+:::
+
+::: overlay {#subtitle-box type="markdown" x="5" y="36" w="85" h="8" z="10" font-size="1.05em"}
+*From Quantum States to Linear Elasticity PDEs with Tensor Networks*
+:::
+
+::: overlay {#meta-box type="markdown" x="5" y="64" w="44" h="30" z="10" font-size="0.92em"}
+**Juan José Rodríguez-Aldavero**  
+QuARC · Institute of Fundamental Physics (IFF-CSIC)
+
+Joint work with **Ángel de la Rosa Velasco** (URJC)  
+and **Juan José García-Ripoll** (IFF-CSIC)
+
+UCLM Solid Mechanics Group · Online Workshop  
+December 18, 2026
+:::
+
+::: notes
+[0:30] Welcome everyone, and thank you to Prof. Rena C. Yu and the UCLM group for the invitation. I'm Juan José Rodríguez-Aldavero from QuARC / IFF-CSIC. Today I'll give a practical introduction to quantum-inspired numerical methods with tensor networks—starting from quantum computing concepts, connecting them to our recent Chebyshev–Galerkin PDE solver developed with Ángel de la Rosa Velasco and Juan José García-Ripoll, and running live Python demos with SeeMPS that you'll be able to reproduce afterwards.
+:::
