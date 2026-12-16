@@ -67,36 +67,36 @@ December 18, 2026
 :::
 ::: overlay {#bar1-acc type="shape" shape="rectangle" x="5" y="18" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
-::: overlay {#bar1-txt type="markdown" x="8.5" y="20.8" w="84" h="11" z="10" font-size="0.96em"}
-**1.1 · Theory — Quantum-Inspired Numerics** *(~18 min)*  
-Curse of dimensionality, entanglement, MPS/DMRG, Quantics (QTT) & compressed linear algebra
+::: overlay {#bar1-txt type="markdown" x="8.5" y="20.5" w="84" h="11.5" z="10" font-size="0.93em"}
+**1.1 · Theory — Quantum Computing & Quantum-Inspired Compression** *(~18 min)*  
+Why high dimensions hit a memory wall, how quantum computers encode huge vectors, and how tensor networks compress them classically.
 :::
 
 ::: overlay {#bar2-bg type="shape" shape="rectangle" x="5" y="36.5" w="90" h="16" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1"}
 :::
 ::: overlay {#bar2-acc type="shape" shape="rectangle" x="5" y="36.5" w="1.0" h="16" z="2" fill="#1A8A7D" stroke="none"}
 :::
-::: overlay {#bar2-txt type="markdown" x="8.5" y="39.3" w="84" h="11" z="10" font-size="0.96em"}
-**1.2 · Practice — Live Demo with SeeMPS** *(~8 min · `1_seemps_basics.ipynb`)*  
-Product states, truncation precision vs. cost, MPO operators & scaling to $2^{40}$ points with TCI
+::: overlay {#bar2-txt type="markdown" x="8.5" y="39" w="84" h="11.5" z="10" font-size="0.93em"}
+**1.2 · Practice — Hands-on with SeeMPS** *(~8 min · `1_seemps_basics.ipynb`)*  
+Introduction to our Python library: loading functions on huge grids, finite-precision compressed algebra, and applying operators without decompressing.
 :::
 
 ::: overlay {#bar3-bg type="shape" shape="rectangle" x="5" y="55" w="90" h="16" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1"}
 :::
 ::: overlay {#bar3-acc type="shape" shape="rectangle" x="5" y="55" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
-::: overlay {#bar3-txt type="markdown" x="8.5" y="57.8" w="84" h="11" z="10" font-size="0.96em"}
-**2.1 · Theory — Chebyshev–Galerkin QTT for Mechanics** *(~15 min · `arXiv:2611.06552`)*  
-Linear elasticity weak form, why Chebyshev–Galerkin, all-at-once solves & quantum bridge
+::: overlay {#bar3-txt type="markdown" x="8.5" y="57.5" w="84" h="11.5" z="10" font-size="0.93em"}
+**2.1 · Theory — Spectral Linear Elasticity & All-at-Once Solves** *(~15 min · `arXiv:2611.06552`)*  
+Formulating linear elasticity PDEs in a quantum-inspired spectral basis, solving millions of parametric designs at once, and benchmark results.
 :::
 
 ::: overlay {#bar4-bg type="shape" shape="rectangle" x="5" y="73.5" w="90" h="16" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1"}
 :::
 ::: overlay {#bar4-acc type="shape" shape="rectangle" x="5" y="73.5" w="1.0" h="16" z="2" fill="#1A8A7D" stroke="none"}
 :::
-::: overlay {#bar4-txt type="markdown" x="8.5" y="76.3" w="84" h="11" z="10" font-size="0.96em"}
-**2.2 · Practice — Parametric Elasticity All at Once** *(~9 min · `2_parametric_mechanics.ipynb`)*  
-Single-solve parametric elasticity, interactive parameter slider & speedup benchmark vs. dense
+::: overlay {#bar4-txt type="markdown" x="8.5" y="76" w="84" h="11.5" z="10" font-size="0.93em"}
+**2.2 · Practice — Parametric Linear Elasticity Live Demo** *(~9 min · `2_parametric_mechanics.ipynb`)*  
+Solving a parametric elasticity problem all at once in seconds, exploring parameters interactively, and benchmarking against dense solvers.
 :::
 
 ::: footer
