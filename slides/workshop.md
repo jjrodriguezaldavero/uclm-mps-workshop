@@ -69,7 +69,7 @@ December 18, 2026
 :::
 ::: overlay {#bar1-txt type="markdown" x="8.5" y="20.5" w="84" h="11.5" z="10" font-size="0.93em"}
 **1.1 · Theory — Quantum Computing & Quantum-Inspired Compression using Tensor Networks**  
-Why high dimensions hit a memory wall, how quantum states encode exponentially large vectors, and how **MPS / QTT** and **MPO** compress them classically.
+Why high dimensions hit a memory wall, how quantum states encode exponentially large vectors, and how MPS / QTT and MPO compress them classically.
 :::
 
 ::: overlay {#bar2-bg type="shape" shape="rectangle" x="5" y="36.5" w="90" h="16" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1"}
@@ -78,7 +78,7 @@ Why high dimensions hit a memory wall, how quantum states encode exponentially l
 :::
 ::: overlay {#bar2-txt type="markdown" x="8.5" y="39" w="84" h="11.5" z="10" font-size="0.93em"}
 **1.2 · Practice — Hands-on with SeeMPS** *(`1_seemps_basics.ipynb`)*  
-Introduction to our Python library: **Schmidt decomposition**, finite-precision compressed algebra, **MPO** operators, and **TCI** on $2^{40}$ points.
+Introduction to our Python library: Schmidt decomposition, finite-precision compressed algebra, MPO operators, and TCI on $2^{40}$ points.
 :::
 
 ::: overlay {#bar3-bg type="shape" shape="rectangle" x="5" y="55" w="90" h="16" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1"}
@@ -87,7 +87,7 @@ Introduction to our Python library: **Schmidt decomposition**, finite-precision 
 :::
 ::: overlay {#bar3-txt type="markdown" x="8.5" y="57.5" w="84" h="11.5" z="10" font-size="0.93em"}
 **2.1 · Theory — Spectral Linear Elasticity & All-at-Once Solves** *(`arXiv:2611.06552`)*  
-Formulating linear elasticity PDEs via **Chebyshev–Galerkin** in **QTT**, solving millions of designs at once with **DMRG / AMEn**, and benchmarks.
+Formulating linear elasticity PDEs via Chebyshev–Galerkin in QTT, solving millions of designs at once with DMRG / AMEn, and benchmarks.
 :::
 
 ::: overlay {#bar4-bg type="shape" shape="rectangle" x="5" y="73.5" w="90" h="16" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1"}
@@ -96,7 +96,7 @@ Formulating linear elasticity PDEs via **Chebyshev–Galerkin** in **QTT**, solv
 :::
 ::: overlay {#bar4-txt type="markdown" x="8.5" y="76" w="84" h="11.5" z="10" font-size="0.93em"}
 **2.2 · Practice — Parametric Linear Elasticity Live Demo** *(`2_parametric_mechanics.ipynb`)*  
-Solving a parametric elasticity problem all at once with **Chebyshev–Galerkin QTT**, interactive exploration, and dense speedup benchmark.
+Solving a parametric elasticity problem all at once with Chebyshev–Galerkin QTT, interactive exploration, and dense speedup benchmark.
 :::
 
 ::: footer
