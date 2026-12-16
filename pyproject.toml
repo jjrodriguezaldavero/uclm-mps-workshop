@@ -1,0 +1,38 @@
+[project]
+name = "galerkin_workshop"
+version = "0.1.0"
+description = "Notebooks and helpers for the workshop on quantum-inspired numerical methods with SeeMPS"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Juan José Rodríguez Aldavero" }]
+dependencies = [
+  "seemps_galerkin @ git+https://github.com/jjrodriguezaldavero/seemps-galerkin.git",
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "matplotlib>=3.8",
+  "plotly>=5.0",
+]
+
+[dependency-groups]
+dev = ["jupyterlab>=4.0", "nbconvert>=7.0", "ipykernel>=6.0"]
+
+[tool.uv.sources]
+# Local development: use the local checkout (PhD/Projects/Galerkin/CodeProductized) instead of GitHub.
+seemps_galerkin = { path = "../../Projects/Galerkin/CodeProductized", editable = true }
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/galerkin_workshop"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+ignore = ["I", "E741", "E731"]  # same exceptions as seemps-galerkin; dense/ is copied verbatim
