@@ -68,7 +68,7 @@ December 18, 2026
 ::: overlay {#bar1-acc type="shape" shape="rectangle" x="5" y="18" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
 ::: overlay {#bar1-txt type="markdown" x="8.5" y="20.5" w="84" h="11.5" z="10" font-size="0.93em"}
-**1.1 · Theory — Quantum Computing & Quantum-Inspired Compression** *(~18 min)*  
+**1.1 · Theory — Quantum Computing & Quantum-Inspired Compression**  
 Why high dimensions hit a memory wall, how quantum computers encode huge vectors, and how tensor networks compress them classically.
 :::
 
@@ -77,7 +77,7 @@ Why high dimensions hit a memory wall, how quantum computers encode huge vectors
 ::: overlay {#bar2-acc type="shape" shape="rectangle" x="5" y="36.5" w="1.0" h="16" z="2" fill="#1A8A7D" stroke="none"}
 :::
 ::: overlay {#bar2-txt type="markdown" x="8.5" y="39" w="84" h="11.5" z="10" font-size="0.93em"}
-**1.2 · Practice — Hands-on with SeeMPS** *(~8 min · `1_seemps_basics.ipynb`)*  
+**1.2 · Practice — Hands-on with SeeMPS** *(`1_seemps_basics.ipynb`)*  
 Introduction to our Python library: loading functions on huge grids, finite-precision compressed algebra, and applying operators without decompressing.
 :::
 
@@ -86,7 +86,7 @@ Introduction to our Python library: loading functions on huge grids, finite-prec
 ::: overlay {#bar3-acc type="shape" shape="rectangle" x="5" y="55" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
 ::: overlay {#bar3-txt type="markdown" x="8.5" y="57.5" w="84" h="11.5" z="10" font-size="0.93em"}
-**2.1 · Theory — Spectral Linear Elasticity & All-at-Once Solves** *(~15 min · `arXiv:2611.06552`)*  
+**2.1 · Theory — Spectral Linear Elasticity & All-at-Once Solves** *(`arXiv:2611.06552`)*  
 Formulating linear elasticity PDEs in a quantum-inspired spectral basis, solving millions of parametric designs at once, and benchmark results.
 :::
 
@@ -95,12 +95,12 @@ Formulating linear elasticity PDEs in a quantum-inspired spectral basis, solving
 ::: overlay {#bar4-acc type="shape" shape="rectangle" x="5" y="73.5" w="1.0" h="16" z="2" fill="#1A8A7D" stroke="none"}
 :::
 ::: overlay {#bar4-txt type="markdown" x="8.5" y="76" w="84" h="11.5" z="10" font-size="0.93em"}
-**2.2 · Practice — Parametric Linear Elasticity Live Demo** *(~9 min · `2_parametric_mechanics.ipynb`)*  
+**2.2 · Practice — Parametric Linear Elasticity Live Demo** *(`2_parametric_mechanics.ipynb`)*  
 Solving a parametric elasticity problem all at once in seconds, exploring parameters interactively, and benchmarking against dense solvers.
 :::
 
 ::: footer
-Four alternating blocks (~55 min + 5 min Q&A)
+Four alternating blocks: Theory → Practice → Theory → Practice
 :::
 
 ::: notes
