@@ -495,10 +495,10 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 
 ---
 
-## From weak form to MPS/MPO {.layout-free}
+## From the weak form to MPS {.layout-free}
 
 ::: overlay {#pipe-title type="markdown" x="5" y="5" w="90" h="10" z="10"}
-## From weak form to MPS/MPO
+## From the weak form to MPS
 :::
 
 ::: overlay {#pipe-img type="image" x="4" y="16" w="92" h="37" z="2"}
@@ -576,27 +576,27 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 
 ## Results: 17 million 3D cantilever designs {.layout-free}
 
-::: overlay {#c20-title type="markdown" x="5" y="4.5" w="90" h="9" z="10"}
+::: overlay {#c20-title type="markdown" x="5" y="4" w="90" h="8.5" z="10"}
 ## Results: 17 million 3D cantilever designs
 :::
 
-::: overlay {#c20-diag type="image" x="5" y="13.5" w="35" h="19.5" z="2"}
+::: overlay {#c20-diag type="image" x="4" y="13" w="48" h="28" z="2"}
 ![](figures/cantilever_diagram.svg){fit=contain}
 :::
 
-::: overlay {#c20-bg type="shape" shape="rectangle" x="43" y="14.5" w="52" h="16.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
+::: overlay {#c20-bg type="shape" shape="rectangle" x="54" y="15.5" w="41" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
-::: overlay {#c20-acc type="shape" shape="rectangle" x="43" y="14.5" w="0.8" h="16.5" z="2" fill="#2B5B84" stroke="none"}
+::: overlay {#c20-acc type="shape" shape="rectangle" x="54" y="15.5" w="0.8" h="22.5" z="2" fill="#2B5B84" stroke="none"}
 :::
 
-::: overlay {#c20-txt type="markdown" x="45.5" y="15.5" w="48" h="15" z="10" font-size="0.69em"}
-- **6 parameters** ($L, H, W, E, \nu_{\mathrm{P}}, K$): $16^6 \approx \mathbf{1.7\times 10^7}$ 3D designs [@rodriguezaldavero2026galerkin]
-- **One 92 s solve** vs. ~290 days solved one by one
-- **384 GiB $\to$ 6 MiB** MPS — instant tip-deflection maps $\delta(\boldsymbol{\xi})$
+::: overlay {#c20-txt type="markdown" x="56.5" y="17" w="37" h="20" z="10" font-size="0.68em"}
+- **6 parameters** ($L, H, W, E, \nu_{\mathrm{P}}, K$): $16^6 \approx \mathbf{1.7\times 10^7}$ designs [@rodriguezaldavero2026galerkin]
+- **92 s** all-at-once (vs. ~290 days one by one)
+- **384 GiB $\to$ 6 MiB** compressed MPS
 :::
 
-::: overlay {#c20-fig type="image" x="3" y="33" w="94" h="58" z="2"}
+::: overlay {#c20-fig type="image" x="3" y="42" w="94" h="49.5" z="2"}
 ![](figures/paper_cantilever_design.png){fit=contain}
 :::
 
@@ -608,27 +608,27 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 
 ## Results: 10D stochastic elasticity (UQ) {.layout-free}
 
-::: overlay {#c21-title type="markdown" x="5" y="4.5" w="90" h="9" z="10"}
+::: overlay {#c21-title type="markdown" x="5" y="4" w="90" h="8.5" z="10"}
 ## Results: 10D stochastic elasticity (UQ)
 :::
 
-::: overlay {#c21-diag type="image" x="5" y="13.5" w="35" h="19.5" z="2"}
+::: overlay {#c21-diag type="image" x="4" y="13" w="48" h="28" z="2"}
 ![](figures/stochastic_cube_diagram.svg){fit=contain}
 :::
 
-::: overlay {#c21-bg type="shape" shape="rectangle" x="43" y="14.5" w="52" h="16.5" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1.2" rx="10"}
+::: overlay {#c21-bg type="shape" shape="rectangle" x="54" y="15.5" w="41" h="22.5" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1.2" rx="10"}
 :::
 
-::: overlay {#c21-acc type="shape" shape="rectangle" x="43" y="14.5" w="0.8" h="16.5" z="2" fill="#0F766E" stroke="none"}
+::: overlay {#c21-acc type="shape" shape="rectangle" x="54" y="15.5" w="0.8" h="22.5" z="2" fill="#0F766E" stroke="none"}
 :::
 
-::: overlay {#c21-txt type="markdown" x="45.5" y="15.5" w="48" h="15" z="10" font-size="0.69em"}
-- **10 random material fields:** $8^{10} \approx \mathbf{10^9}$ configurations solved at once [@rodriguezaldavero2026galerkin]
-- **12 TiB $\to$ 5 MiB** ($2.4\times 10^6\times$ compression, $\chi_{\max} \approx 200$)
-- Exact mean $\mathbb{E}[\mathbf{u}]$ and $\mathrm{Std}[\mathbf{u}]$ — **zero Monte Carlo noise**
+::: overlay {#c21-txt type="markdown" x="56.5" y="17" w="37" h="20" z="10" font-size="0.68em"}
+- **10 random fields:** $8^{10} \approx \mathbf{10^9}$ configs at once [@rodriguezaldavero2026galerkin]
+- **12 TiB $\to$ 5 MiB** ($2.4\times 10^6\times$ compression)
+- Exact $\mathbb{E}[\mathbf{u}]$ and $\mathrm{Std}[\mathbf{u}]$ — **no Monte Carlo noise**
 :::
 
-::: overlay {#c21-fig type="image" x="3" y="33" w="94" h="58" z="2"}
+::: overlay {#c21-fig type="image" x="3" y="42" w="94" h="49.5" z="2"}
 ![](figures/paper_stochastic.png){fit=contain}
 :::
 
