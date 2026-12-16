@@ -37,7 +37,7 @@ defaults:
 
 ::: overlay {#subtitle-box type="markdown" x="5" y="36" w="85" h="12" z="10" font-size="1.05em"}
 *From Quantum States to Linear Elasticity PDEs with Tensor Networks*  
-*with numerical examples using SeeMPS*
+*An introduction to SeeMPS for quantum-inspired numerical problems*
 :::
 
 ::: overlay {#meta-box type="markdown" x="5" y="64" w="44" h="30" z="10" font-size="0.92em"}
