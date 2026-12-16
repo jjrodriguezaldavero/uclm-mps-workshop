@@ -391,15 +391,6 @@ print(psi.max_bond_dimension(), "->",
 *Notebook:* `notebooks/1_seemps_basics.ipynb`
 :::
 
-::: overlay {#div12-list type="markdown" x="8.5" y="47.5" w="48" h="40" z="10" font-size="0.72em"}
-1. **Exact product state ($\chi = 1$):** encode $e^{ax}$ on $2^{40} \approx 10^{12}$ points with 80 numbers.
-2. **Finite-precision MPS / MPO algebra:** load via SVD, vary tolerance $\varepsilon$ ($\chi$ vs. error), and apply an MPO directly.
-3. **Scaling up with TCI:** load 1D ($2^{40}$) and 2D ($2^{20}\times 2^{20}$) fields from adaptive samples.
-:::
-
-::: overlay {#div12-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
-:::
-
 ::: overlay {#div12-qrtxt type="markdown" x="65" y="39" w="26" h="14" z="10" font-size="0.82em" color="#64748B" align="center"}
 **QR PLACEHOLDER**  
 *Workshop Repo & Colab*
@@ -643,21 +634,21 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 ## Scope, limitations & the bridge to quantum algorithms {.layout-1-1 columns="44 56"}
 
 ::: left {font-size="0.66em"}
-### Honest scope & limitations
+### Strenghts & limitations
 
-- **Best suited for:** smooth fields, smooth/mapped geometries, low-rank compressibility, and coercive SPD operators
-- **Where classical FEM / meshfree still win:** sharp cracks, stress singularities, contact, and complex unstructured CAD meshes
+- **Best suited for:** smooth fields, compressible and coercive SPD operators
+- **Where classical FEM still wins:** sharp cracks, stress singularities, contact, and complex unstructured CAD meshes
 - MPS complements—does not replace—standard computational mechanics toolchains
 :::
 
-::: right {font-size="0.65em"}
-### Direct bridge to quantum algorithms *(work in progress)*
+::: right {font-size="0.61em"}
+### Starting point for purely quantum algorithms
 
-The same Chebyshev–Galerkin factorization maps cleanly to **quantum linear-system algorithms (QLSAs)** [@harrow2009; @gilyen2019]:
+Our MPS formulation is a natural starting point toward **quantum PDE solvers** [@harrow2009; @gilyen2019]:
 
-- **Block encoding** preserves the 1D spectral factors + pointwise $\mathbb{C}(\mathbf{x},\boldsymbol{\xi})$ on $\mathcal{O}(\log N_{\mathrm{dof}})$ qubits
-- **Folded preconditioning:** effective condition number bounded by **material contrast alone** (independent of $N, d, p$)
-- Direct readout of **structural compliance** $J = \mathbf{b}^{\top}A^{-1}\mathbf{b}$; classical MPS rank $\chi$ diagnoses when quantum hardware helps
+- Built on standard quantum primitives: **block encodings**, **quantum linear-system algorithms (QLSAs)** / **QSVT**, and **observable readout**
+- **MPS as a data-loading gateway:** classical MPS states compile into shallow circuits to load input fields onto a quantum register
+- Bond dimension $\chi$ separates classically tractable regimes from potential quantum advantage
 
 ![](figures/quantum_bridge.svg)
 :::
@@ -678,17 +669,11 @@ The same Chebyshev–Galerkin factorization maps cleanly to **quantum linear-sys
 :::
 
 ::: overlay {#div22-title type="markdown" x="8.5" y="19.5" w="48" h="20" z="10" font-size="0.62em"}
-# Parametric Linear Elasticity Live Demo
+# Hands-on Live Demo with SeeMPS
 :::
 
 ::: overlay {#div22-sub type="markdown" x="8.5" y="38.5" w="48" h="7" z="10" font-size="0.82em" color="#475569"}
 *Notebook:* `notebooks/2_parametric_mechanics.ipynb`
-:::
-
-::: overlay {#div22-list type="markdown" x="8.5" y="47.5" w="48" h="40" z="10" font-size="0.72em"}
-1. **Circular elastic plate:** solve a localized load across **thousands of load positions $(x_0, y_0)$ all at once** in MPS form.
-2. **Interactive exploration:** sweep load position smoothly with a live slider from a single compressed solution.
-3. **Speedup benchmark:** compare our all-at-once MPS solve against solving configurations one by one.
 :::
 
 ::: overlay {#div22-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
@@ -705,7 +690,7 @@ Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
 
 ---
 
-# Questions? {.layout-free}
+# Thank You! {.layout-free}
 
 ::: overlay {#q-bg type="image" x="0" y="0" w="100" h="100" z="-1" locked="true"}
 ![](figures/title_bg.png){fit=cover}
@@ -724,27 +709,27 @@ Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
 :::
 
 ::: overlay {#q-title type="markdown" x="6" y="25" w="50" h="16" z="10" font-size="1.15em"}
-# Questions?
+# Thank You!
 :::
 
-::: overlay {#q-sub type="markdown" x="6" y="41" w="48" h="16" z="10" font-size="0.92em" color="#334155"}
-Thank you for attending!  
-**Juan José Rodríguez-Aldavero** · `jj.aldavero@csic.es`
+::: overlay {#q-card type="shape" shape="rectangle" x="6" y="58" w="53" h="20.5" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="12"}
 :::
 
-::: overlay {#q-card type="shape" shape="rectangle" x="6" y="60" w="52" h="21.5" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="12"}
+::: overlay {#q-acc type="shape" shape="rectangle" x="6" y="58" w="0.8" h="20.5" z="2" fill="#2B5B84" stroke="none"}
 :::
 
-::: overlay {#q-acc type="shape" shape="rectangle" x="6" y="60" w="0.8" h="21.5" z="2" fill="#2B5B84" stroke="none"}
+::: overlay {#q-links type="markdown" x="8.5" y="59.5" w="36" h="18" z="10" font-size="0.67em"}
+### Acknowledgements
+
+- Many thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the kind invitation.
+- Funded by the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`).
 :::
 
-::: overlay {#q-links type="markdown" x="8.5" y="61.5" w="48" h="19" z="10" font-size="0.68em"}
-### Resources & code
+::: overlay {#q-qec-box type="shape" shape="rectangle" x="45.5" y="61" w="11.5" h="14.5" z="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"}
+:::
 
-- **Preprint:** `arxiv.org/abs/2611.06552` *(Chebyshev–Galerkin MPS)*
-- **SeeMPS library:** `github.com/juanjosegarciaripoll/seemps2` (`arXiv:2601.16734`)
-- **Galerkin solver:** `github.com/jjrodriguezaldavero/seemps-galerkin`
-- **Workshop slides & notebooks:** *link / QR on the right*
+::: overlay {#q-qec-txt type="markdown" x="46" y="66" w="10.5" h="6" z="10" font-size="0.52em" color="#64748B" align="center"}
+*QEC4QEA logo*
 :::
 
 ::: overlay {#q-qrbox type="shape" shape="rectangle" x="65" y="24" w="28" h="49.8" z="1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" rx="14"}
