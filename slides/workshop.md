@@ -96,7 +96,7 @@ Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin in QTT, s
 :::
 ::: overlay {#bar4-txt type="markdown" x="8.5" y="76" w="84" h="11.5" z="10" font-size="0.93em"}
 **2.2 · Practice — Parametric Linear Elasticity Live Demo** *(`2_parametric_mechanics.ipynb`)*  
-Solving a circular elastic plate for all load positions at once with our method, interactive exploration, and dense speedup benchmark.
+Solving an elastic plate for all load positions at once with our method, interactive exploration, and dense speedup benchmark.
 :::
 
 ::: footer
@@ -109,43 +109,56 @@ Four alternating blocks: Theory → Practice → Theory → Practice
 
 ---
 
-# 1.1 · Theory {.layout-0}
+# 1.1 · Theory {.layout-free}
 
-## Quantum Computing & Quantum-Inspired Compression
+::: overlay {#div1-acc type="shape" shape="rectangle" x="5" y="23" w="0.9" h="50" z="2" fill="#2B5B84" stroke="none"}
+:::
+
+::: overlay {#div1-tag type="markdown" x="8.5" y="22" w="40" h="8" z="10" font-size="0.95em" color="#2B5B84"}
+**BLOCK 1.1 · THEORY**
+:::
+
+::: overlay {#div1-title type="markdown" x="8.5" y="31" w="42" h="28" z="10" font-size="0.68em"}
+# Quantum Computing & Quantum-Inspired Compression
+:::
+
+::: overlay {#div1-sub type="markdown" x="8.5" y="61" w="41" h="14" z="10" font-size="0.95em" color="#475569"}
+*From $2^n$ quantum amplitudes to compressed classical numerics*
+:::
+
+::: overlay {#div1-img type="image" x="53" y="0" w="47" h="100" z="1"}
+![](figures/quantum_computer.jpg){fit=cover focus="50 45"}
+:::
 
 ::: notes
-[0:15] Let's start with Block 1.1: how quantum computing motivates a new way to compress high-dimensional functions and operators on classical hardware.
+[0:15] Let's start with Block 1.1: how quantum computing motivates a completely different way to store and manipulate high-dimensional functions and operators on classical hardware.
 :::
 
 ---
 
-## The curse of dimensionality {.layout-1-1 columns="48 52"}
+## The curse of dimensionality {.layout-1-1 columns="42 58"}
 
-::: left {font-size="0.98em"}
-With $N = 1000$ points per dimension:
+::: left {font-size="0.78em"}
+### Discretization = linear algebra
 
-| $d$ | Unknowns $N^d$ | Memory (one vector) |
-|---|---|---|
-| 1 | $10^3$ | 8 KB |
-| 2 | $10^6$ | 8 MB |
-| 3 | $10^9$ | 8 GB |
-| 6 | $10^{18}$ | 8 EB |
+FEM, FD, and spectral methods turn fields into **vectors** and PDEs into **matrices**: $A\,\mathbf{u} = \mathbf{b}$.
+
+### Engineering goes beyond 3D
+
+Design parameters, material properties ($E, \nu$), load positions, and uncertainty add extra coordinates: $\text{Memory} \sim N^d$.
+
+- **3D spectral elasticity** ($100^3$ modes): dense operator $\approx \mathbf{70\text{ TB}}$
+- **Parametric / UQ** ($d \ge 6$): even one vector exceeds HPC memory
 :::
 
-::: right {font-size="0.98em"}
-### Dimensions are not only space
-
-Design parameters, material variability, and uncertain inputs add coordinates too. {fragment=0}
-
-### In computational mechanics
-
-3D linear elasticity with 100 spectral modes: $3 \cdot 10^6$ unknowns and a dense operator with $\sim 10^{13}$ entries ($\approx 70\text{ TB}$). {fragment=1}
+::: right
+![](figures/curse_dimensionality.svg){fit=contain}
 :::
 
 ::: footer
-Memory—not the linear solver—is the wall in high dimensions.
+To go beyond 3D, we need a representation whose cost does not scale as Nᵈ.
 :::
 
 ::: notes
-[1:30] Almost every numerical method turns functions into vectors and differential operators into matrices. The number of unknowns grows exponentially with dimension: 3D already reaches gigabytes, and adding just three design or uncertainty parameters pushes a single vector to exabytes. This is the curse of dimensionality, and it is the reason people look toward quantum computing.
+[1:30] Every numerical method in mechanics turns functions into vectors and PDEs into linear systems Au = b. In 1D, 2D, or 3D, standard discretizations work well—although even 3D spectral elasticity already produces a 70 TB dense stiffness matrix. The real wall hits the moment we move beyond a single 3D solve: sweeping over design parameters, varying material properties, or quantifying uncertainty adds extra coordinates, and memory explodes exponentially as N^d. To break this wall, we need a representation whose cost does not scale exponentially with dimension—which brings us directly to quantum computing.
 :::
