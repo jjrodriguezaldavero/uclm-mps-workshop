@@ -201,7 +201,7 @@ The singular values $\lambda_\alpha$ quantify the **entanglement** across the cu
 
 ---
 
-## Matrix-Product States & DMRG {.layout-1-1 columns="46 54"}
+## Matrix-Product States {.layout-1-1 columns="46 54"}
 
 ::: left {font-size="0.65em"}
 Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-Product State (MPS)** [@verstraete2008; @oseledets2011]:
@@ -418,12 +418,12 @@ print(psi.max_bond_dimension(), "->",
 **BLOCK 2.1 · THEORY**
 :::
 
-::: overlay {#div21-title type="markdown" x="8.5" y="31" w="43" h="28" z="10" font-size="0.66em"}
-# Chebyshev–Galerkin PDEs in MPS Form
+::: overlay {#div21-title type="markdown" x="8.5" y="31" w="43" h="28" z="10" font-size="0.62em"}
+# MPS Chebyshev–Galerkin Method for Linear Elasticity
 :::
 
 ::: overlay {#div21-sub type="markdown" x="8.5" y="61" w="42" h="16" z="10" font-size="0.90em" color="#475569"}
-*Linear elasticity, solving millions of designs at once & the bridge to quantum algorithms*
+*Spectral MPS method to evaluate millions of differential equations in a single solve & the bridge to quantum algorithms*
 :::
 
 ::: overlay {#div21-img type="image" x="53" y="22" w="43" h="54" z="2"}
@@ -447,11 +447,11 @@ For displacement $\mathbf{u}(\mathbf{x})$ with heterogeneous stiffness $\mathbb{
 -\nabla\cdot\big(\mathbb{C}(\mathbf{x}):\boldsymbol{\varepsilon}(\mathbf{u})\big) = \mathbf{f}(\mathbf{x}) \quad \text{in }\Omega
 \]
 
-subject to **mixed boundary conditions**: clamped ($\Gamma_{\mathrm{D}}$), prescribed tractions ($\Gamma_{\mathrm{N}}$), and elastic supports ($\Gamma_{\mathrm{R}}$).
+subject to **mixed boundary conditions**: clamped $\left(\Gamma_{\mathrm{D}}\right)$, prescribed tractions $\left(\Gamma_{\mathrm{N}}\right)$, and elastic supports $\left(\Gamma_{\mathrm{R}}\right)$.
 
 ### Weak formulation = energy minimization
 
-Find $\mathbf{u}\in\mathcal{V}$ such that $a(\mathbf{u},\mathbf{v}) = \ell(\mathbf{v})$ for all test fields $\mathbf{v}\in\mathcal{V}_0$:
+Find $\mathbf{u}\in\mathcal{V}$ such that $a(\mathbf{u},\mathbf{v}) = \ell(\mathbf{v})$ for all $\mathbf{v}\in\mathcal{V}_0$:
 
 \[
 a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mathbb{C}:\boldsymbol{\varepsilon}(\mathbf{u})\,\mathrm{d}\mathbf{x} + \int_{\Gamma_{\mathrm{R}}} \mathbf{v}\cdot S\mathbf{u}\,\mathrm{d}S
@@ -501,17 +501,37 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 ## From weak form to MPS/MPO: high-level pipeline
 :::
 
-::: overlay {#pipe-img type="image" x="4" y="17" w="92" h="38" z="2"}
+::: overlay {#pipe-img type="image" x="4" y="16" w="92" h="36" z="2"}
 ![](figures/pipeline.svg){fit=contain}
 :::
 
-::: overlay {#pipe-txt type="markdown" x="5" y="58" w="90" h="30" z="10" font-size="0.74em"}
-- **Data loading:** heterogeneous stiffness $\mathbb{C}(\mathbf{x})$, curved-domain Jacobians, and loads $\mathbf{f}(\mathbf{x})$ enter directly as compressed MPS (via TCI + DCT).
-- **Factorized MPO assembly:** 1D spectral derivatives, integration, and boundary blocks combine via Kronecker products into an **SPD MPO $A^{\mathrm{hom}}$**—no dense matrix is ever assembled [@rodriguezaldavero2026galerkin].
-- **Variational solve:** DMRG / AMEn solves $A^{\mathrm{hom}}\hat{\mathbf{u}}^{\mathrm{hom}} = \mathbf{b}^{\mathrm{hom}}$ one core at a time (full derivation in `arXiv:2611.06552`).
+::: overlay {#pipe-eqL type="markdown" x="5" y="54" w="44" h="36" z="10" font-size="0.62em"}
+### Discretized Galerkin operator [@rodriguezaldavero2026galerkin]
+
+\[
+A_{\mu\nu} = D_\alpha^{\top} G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}], \quad b_\mu = G\,\hat{f}_\mu
+\]
+
+with $G[a] = G\,Q(\hat{a})$ built from compact 1D MPOs ($\otimes$ across axes):
+
+- $D_\alpha$: Chebyshev differentiation along coordinate $\alpha$
+- $Q(\hat{a})$: multiplication by spectral field $\hat{a}$ (Toeplitz + Hankel)
+- $G$: exact Chebyshev integration (Gram matrix)
 :::
 
-::: overlay {#pipe-ref type="markdown" x="5" y="91.5" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
+::: overlay {#pipe-eqR type="markdown" x="51.5" y="54" w="44" h="36" z="10" font-size="0.62em"}
+### Boundary conditions & SPD system
+
+\[
+A^{\mathrm{hom}} = Z^{\top}\!\big(A + \mathsf{T}_r^{\top} G_r[S]\,\mathsf{T}_r\big) Z + \Pi, \quad b^{\mathrm{hom}} = Z^{\top}(b - A\hat{u}^{\mathrm{lift}})
+\]
+
+- $\mathsf{T}_r$: boundary trace operator (enforces Robin / Neumann weakly)
+- $Z$: Chebyshev basis recombination ($\phi_k(\pm 1)=0$ for Dirichlet BCs)
+- $\hat{u}^{\mathrm{lift}}$: inhomogeneous Dirichlet lifting · $\Pi$: null-space projector (keeps $A^{\mathrm{hom}}$ SPD)
+:::
+
+::: overlay {#pipe-ref type="markdown" x="5" y="92" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
 [9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
 :::
 
