@@ -51,7 +51,7 @@
 
 #### Slide 1 — Title *(0:30)*
 - **Title:** *Quantum-Inspired Numerical Methods for Computational Mechanics*
-- **Subtitle:** *From Quantum States to Parametric PDEs with Tensor Networks*
+- **Subtitle:** *From Quantum States to Linear Elasticity PDEs with Tensor Networks*
 - **Metadata:** Juan José Rodríguez-Aldavero (QuARC · IFF-CSIC), with Ángel de la Rosa Velasco (URJC) and Juan José García-Ripoll (IFF-CSIC). UCLM Computational Mechanics Workshop.
 - **Talking points:** Brief intro of who we are, collaboration with Ángel and Prof. Rena C. Yu's group, and note that everything shown runs in open notebooks shared afterwards.
 
