@@ -68,7 +68,7 @@ December 18, 2026
 ::: overlay {#bar1-acc type="shape" shape="rectangle" x="5" y="18" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
 ::: overlay {#bar1-txt type="markdown" x="8.5" y="20.5" w="84" h="11.5" z="10" font-size="0.93em"}
-**1.1 · Theory — Quantum Computing & Quantum-Inspired Compression**  
+**1.1 · Theory — Quantum Computing & Quantum-Inspired Compression using Tensor Networks**  
 Why high dimensions hit a memory wall, how quantum states encode exponentially large vectors, and how **MPS / QTT** and **MPO** compress them classically.
 :::
 
