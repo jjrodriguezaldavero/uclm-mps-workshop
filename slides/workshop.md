@@ -376,19 +376,22 @@ print(psi.max_bond_dimension(), "->",
 
 # 1.2 · Practice {.layout-free}
 
-::: overlay {#div12-acc type="shape" shape="rectangle" x="5" y="13" w="0.9" h="74" z="2" fill="#0F766E" stroke="none"}
+::: overlay {#div12-acc type="shape" shape="rectangle" x="5" y="23" w="0.9" h="50" z="2" fill="#0F766E" stroke="none"}
 :::
 
-::: overlay {#div12-tag type="markdown" x="8.5" y="12" w="48" h="7" z="10" font-size="0.92em" color="#0F766E"}
+::: overlay {#div12-tag type="markdown" x="8.5" y="22" w="48" h="8" z="10" font-size="0.95em" color="#0F766E"}
 **BLOCK 1.2 · PRACTICE**
 :::
 
-::: overlay {#div12-title type="markdown" x="8.5" y="19.5" w="48" h="20" z="10" font-size="0.64em"}
+::: overlay {#div12-title type="markdown" x="8.5" y="31" w="48" h="28" z="10" font-size="0.68em"}
 # Hands-on Live Demo with SeeMPS
 :::
 
-::: overlay {#div12-sub type="markdown" x="8.5" y="38.5" w="48" h="7" z="10" font-size="0.82em" color="#475569"}
+::: overlay {#div12-sub type="markdown" x="8.5" y="61" w="48" h="12" z="10" font-size="0.90em" color="#475569"}
 *Notebook:* `notebooks/1_seemps_basics.ipynb`
+:::
+
+::: overlay {#div12-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
 :::
 
 ::: overlay {#div12-qrtxt type="markdown" x="65" y="39" w="26" h="14" z="10" font-size="0.82em" color="#64748B" align="center"}
@@ -631,29 +634,35 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 
 ---
 
-## Scope, limitations & the bridge to quantum algorithms {.layout-1-1 columns="44 56"}
+## Strengths, limitations and quantum computing {.layout-free}
 
-::: left {font-size="0.66em"}
-### Strenghts & limitations
+::: overlay {#s22-title type="markdown" x="5" y="4.5" w="90" h="9" z="10"}
+## Strengths, limitations and quantum computing
+:::
+
+::: overlay {#s22-left type="markdown" x="5" y="16" w="42" h="43" z="10" font-size="0.71em"}
+### Strengths & limitations
 
 - **Best suited for:** smooth fields, compressible and coercive SPD operators
-- **Where classical FEM still wins:** sharp cracks, stress singularities, contact, and complex unstructured CAD meshes
+- **Where classical FEM still wins:** sharp cracks, stress singularities, and complex unstructured geometries
 - MPS complements—does not replace—standard computational mechanics toolchains
 :::
 
-::: right {font-size="0.61em"}
-### Starting point for purely quantum algorithms
+::: overlay {#s22-right type="markdown" x="50" y="16" w="45" h="43" z="10" font-size="0.69em"}
+### Starting point for quantum algorithms
 
-Our MPS formulation is a natural starting point toward **quantum PDE solvers** [@harrow2009; @gilyen2019]:
+Our MPS formulation is a natural starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:
 
 - Built on standard quantum primitives: **block encodings**, **quantum linear-system algorithms (QLSAs)** / **QSVT**, and **observable readout**
 - **MPS as a data-loading gateway:** classical MPS states compile into shallow circuits to load input fields onto a quantum register
 - Bond dimension $\chi$ separates classically tractable regimes from potential quantum advantage
-
-![](figures/quantum_bridge.svg)
 :::
 
-::: footer
+::: overlay {#s22-img type="image" x="6" y="61" w="88" h="28" z="2"}
+![](figures/quantum_bridge.svg){fit=contain}
+:::
+
+::: overlay {#s22-ref type="markdown" x="5" y="92" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
 [10] Harrow, Hassidim & Lloyd, *PRL* 103 (2009) · [11] Gilyén et al., *STOC* (2019)
 :::
 
@@ -661,18 +670,18 @@ Our MPS formulation is a natural starting point toward **quantum PDE solvers** [
 
 # 2.2 · Practice {.layout-free}
 
-::: overlay {#div22-acc type="shape" shape="rectangle" x="5" y="13" w="0.9" h="74" z="2" fill="#0F766E" stroke="none"}
+::: overlay {#div22-acc type="shape" shape="rectangle" x="5" y="23" w="0.9" h="50" z="2" fill="#0F766E" stroke="none"}
 :::
 
-::: overlay {#div22-tag type="markdown" x="8.5" y="12" w="48" h="7" z="10" font-size="0.92em" color="#0F766E"}
+::: overlay {#div22-tag type="markdown" x="8.5" y="22" w="48" h="8" z="10" font-size="0.95em" color="#0F766E"}
 **BLOCK 2.2 · PRACTICE**
 :::
 
-::: overlay {#div22-title type="markdown" x="8.5" y="19.5" w="48" h="20" z="10" font-size="0.62em"}
+::: overlay {#div22-title type="markdown" x="8.5" y="31" w="48" h="28" z="10" font-size="0.68em"}
 # Hands-on Live Demo with SeeMPS
 :::
 
-::: overlay {#div22-sub type="markdown" x="8.5" y="38.5" w="48" h="7" z="10" font-size="0.82em" color="#475569"}
+::: overlay {#div22-sub type="markdown" x="8.5" y="61" w="48" h="12" z="10" font-size="0.90em" color="#475569"}
 *Notebook:* `notebooks/2_parametric_mechanics.ipynb`
 :::
 
@@ -708,28 +717,20 @@ Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
 ![](figures/logo_uclm.png){fit=contain}
 :::
 
-::: overlay {#q-title type="markdown" x="6" y="25" w="50" h="16" z="10" font-size="1.15em"}
+::: overlay {#q-title type="markdown" x="6" y="23" w="52" h="15" z="10" font-size="1.15em"}
 # Thank You!
 :::
 
-::: overlay {#q-card type="shape" shape="rectangle" x="6" y="58" w="53" h="20.5" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="12"}
-:::
-
-::: overlay {#q-acc type="shape" shape="rectangle" x="6" y="58" w="0.8" h="20.5" z="2" fill="#2B5B84" stroke="none"}
-:::
-
-::: overlay {#q-links type="markdown" x="8.5" y="59.5" w="36" h="18" z="10" font-size="0.67em"}
+::: overlay {#q-ack type="markdown" x="6" y="40" w="52" h="28" z="10" font-size="0.78em" color="#1E293B"}
 ### Acknowledgements
 
-- Many thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the kind invitation.
-- Funded by the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`).
+Many thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the kind invitation.
+
+This work received funding from the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`).
 :::
 
-::: overlay {#q-qec-box type="shape" shape="rectangle" x="45.5" y="61" w="11.5" h="14.5" z="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"}
-:::
-
-::: overlay {#q-qec-txt type="markdown" x="46" y="66" w="10.5" h="6" z="10" font-size="0.52em" color="#64748B" align="center"}
-*QEC4QEA logo*
+::: overlay {#q-qec type="image" x="6" y="69" w="28" h="14" z="10"}
+![](figures/qec4qea.png){fit=contain}
 :::
 
 ::: overlay {#q-qrbox type="shape" shape="rectangle" x="65" y="24" w="28" h="49.8" z="1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" rx="14"}
