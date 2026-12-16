@@ -501,32 +501,33 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 ![](figures/pipeline.svg){fit=contain}
 :::
 
-::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="57.5" w="44" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
+::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="57.5" w="48.5" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
 ::: overlay {#pipe-eqacc type="shape" shape="rectangle" x="5" y="57.5" w="0.8" h="22.5" z="2" fill="#2B5B84" stroke="none"}
 :::
 
-::: overlay {#pipe-eqH type="markdown" x="7.5" y="59" w="40" h="6" z="10" font-size="0.72em" color="#2B5B84"}
-### Discretized Galerkin system [@rodriguezaldavero2026galerkin]
+::: overlay {#pipe-eqH type="markdown" x="7.5" y="59" w="44" h="6" z="10" font-size="0.72em" color="#2B5B84"}
+### Discrete Galerkin system [@rodriguezaldavero2026galerkin]
 :::
 
-::: overlay {#pipe-eqL type="markdown" x="7.5" y="65.8" w="40" h="13.5" z="10" font-size="0.90em"}
+::: overlay {#pipe-eqL type="markdown" x="7.5" y="65.8" w="45" h="13.5" z="10" font-size="0.84em"}
 $$
 \begin{aligned}
-A_{\mu\nu} &= D_\alpha^{\top}\, G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}] \\[5pt]
-b_\mu &= G\,\hat{f}_\mu, \qquad G[a] = G\,Q(\hat{a})
+A_{\mu\nu} &= D_\alpha^{\top}\, G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}], \quad G[a] = G\,Q(\hat{a}) \\[6pt]
+b_\mu &= G\,\hat{f}_\mu
 \end{aligned}
 $$
 :::
 
-::: overlay {#pipe-eqR type="markdown" x="52.5" y="57.5" w="42.5" h="26" z="10" font-size="0.74em"}
-### Building blocks (compact 1D MPOs)
+::: overlay {#pipe-eqRH type="markdown" x="56.5" y="57.5" w="39" h="6" z="10" font-size="0.82em"}
+### Building blocks
+:::
 
-- $D_\alpha$: Chebyshev differentiation along coordinate $\alpha$
-- $Q(\hat{a})$: multiplication by spectral coefficient $\hat{a}$
-- $G$: exact Chebyshev integration (Gram matrix)
-- Combined across dimensions via Kronecker products ($\otimes$)—no dense matrix is ever assembled
+::: overlay {#pipe-eqR type="markdown" x="56.5" y="64.5" w="39" h="22" z="10" font-size="0.78em"}
+- $D_\alpha$: Chebyshev differentiation MPO along coordinate $\alpha$
+- $Q(\hat{a})$: multiplication MPO by spectral coefficient $\hat{a}$
+- $G$: Chebyshev Gram (overlap) MPO
 :::
 
 ::: overlay {#pipe-ref type="markdown" x="5" y="92" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
@@ -640,7 +641,7 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 ## Strengths, limitations and quantum computing
 :::
 
-::: overlay {#s22-left type="markdown" x="5" y="16" w="42" h="43" z="10" font-size="0.71em"}
+::: overlay {#s22-left type="markdown" x="5" y="16" w="42" h="46" z="10" font-size="0.9em"}
 ### Strengths & limitations
 
 - **Best suited for:** smooth fields, compressible and coercive SPD operators
@@ -648,17 +649,17 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 - MPS complements—does not replace—standard computational mechanics toolchains
 :::
 
-::: overlay {#s22-right type="markdown" x="50" y="16" w="45" h="43" z="10" font-size="0.69em"}
+::: overlay {#s22-right type="markdown" x="50" y="16" w="45" h="46" z="10" font-size="0.9em"}
 ### Starting point for quantum algorithms
 
-Our MPS formulation is a natural starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:
+The MPS formulation is a starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:
 
 - Built on standard quantum primitives: **block encodings**, **quantum linear-system algorithms (QLSAs)** / **QSVT**, and **observable readout**
 - **MPS as a data-loading gateway:** classical MPS states compile into shallow circuits to load input fields onto a quantum register
 - Bond dimension $\chi$ separates classically tractable regimes from potential quantum advantage
 :::
 
-::: overlay {#s22-img type="image" x="6" y="61" w="88" h="28" z="2"}
+::: overlay {#s22-img type="image" x="6" y="64.5" w="88" h="25" z="2"}
 ![](figures/quantum_bridge.svg){fit=contain}
 :::
 
