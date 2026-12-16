@@ -78,7 +78,7 @@ Why high dimensions hit a memory wall, how quantum states encode exponentially l
 :::
 ::: overlay {#bar2-txt type="markdown" x="8.5" y="39" w="84" h="11.5" z="10" font-size="0.93em"}
 **1.2 · Practice — Hands-on with SeeMPS** *(`1_seemps_basics.ipynb`)*  
-Introduction to our Python library: Schmidt decomposition, finite-precision compressed QTT/MPO algebra, and loading arbitrary multivariate functions using TCI.
+Introduction to our Python library: SVD compression, finite-precision compressed QTT/MPO algebra, and loading arbitrary multivariate functions using TCI.
 :::
 
 ::: overlay {#bar3-bg type="shape" shape="rectangle" x="5" y="55" w="90" h="16" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1"}
@@ -200,29 +200,28 @@ Caveat: fault-tolerant quantum hardware is still emerging, and loading/reading c
 
 ---
 
-## Quantum entanglement & Schmidt decomposition {.layout-1-1 columns="47 53"}
+## Quantum entanglement & SVD {.layout-1-1 columns="47 53"}
 
-::: left {font-size="0.65em"}
-### Split the register and take an SVD
+::: left {font-size="0.63em"}
+### Tensor notation & bipartition
 
-Splitting $n$ qubits into $L=(s_1\dots s_k)$ and $R=(s_{k+1}\dots s_n)$ gives the **Schmidt decomposition**:
+Draw the $2^n$ amplitudes $\psi_{s_1\dots s_n}$ as an **$n$-leg tensor** (one leg per qubit $s_k \in \{0,1\}$). Grouping legs into $L=(s_1\dots s_k)$ and $R=(s_{k+1}\dots s_n)$ forms a matrix whose **singular-value decomposition (SVD)** is:
 
 \[
 \psi_{L,R} = \sum_{\alpha=1}^{\chi_k} \lambda_\alpha\, U_{L,\alpha}\, V_{\alpha,R}
 \]
 
-### Two-qubit intuition
+### Entanglement = singular-value decay
 
-- **Product** $|0\rangle \otimes |+\rangle \to \tfrac{1}{\sqrt 2}\bigl(\begin{smallmatrix}1 & 1 \\ 0 & 0\end{smallmatrix}\bigr)$: **rank 1**, unentangled
-- **Bell** $\tfrac{1}{\sqrt 2}(|00\rangle + |11\rangle) \to \tfrac{1}{\sqrt 2}\bigl(\begin{smallmatrix}1 & 0 \\ 0 & 1\end{smallmatrix}\bigr)$: **rank 2**, entangled
+The singular values $\lambda_\alpha$ quantify the **entanglement** across the cut:
 
-### Entanglement = compressibility
-
-Few large singular values $\lambda_\alpha$ $\iff$ low entanglement entropy ($S_{\mathrm{vN}} \le \log_2 \chi$) $\iff$ **compressible**.
+- **Unentangled:** single nonzero $\lambda_1$ ($\chi_k = 1$)
+- **Weakly entangled:** fast decay $\implies$ small rank $\chi_k$ (**compressible**)
+- **Strongly entangled:** flat spectrum, $\chi_k \sim 2^{n/2}$ (**incompressible**)
 :::
 
 ::: right
-![](figures/schmidt_entanglement.svg){fit=contain}
+![](figures/svd_entanglement.svg){fit=contain}
 :::
 
 ::: footer
@@ -230,7 +229,7 @@ Physicists call it weak entanglement; numerical analysts call it low rank—it i
 :::
 
 ::: notes
-[2:00] Not all 2^n-amplitude quantum states are equally hard. If we split the n qubits into left and right halves and take a singular value decomposition—what physicists call the Schmidt decomposition—the number of nonzero singular values chi_k is the Schmidt rank, directly tied to the von Neumann entanglement entropy. A product state has rank 1 and zero entanglement; a Bell state has rank 2. On the right, for a million-entry vector, a smooth Gaussian needs only a handful of singular values while random noise needs all of them.
+[2:00] Not all 2^n-amplitude quantum states are equally hard. First, a quick piece of visual notation we will use throughout the talk: we represent the 2^n amplitudes psi_{s_1...s_n} as a tensor—drawn as a single box with n dangling legs, one per qubit. If we group the legs into a left half and a right half, we get a matrix, and we can take its singular-value decomposition, or SVD. Crucially, the singular values lambda_alpha directly quantify the quantum entanglement across that cut: a single nonzero singular value means zero entanglement; a fast decay means weak entanglement and high compressibility; a flat spectrum like white noise means strong entanglement and no compression.
 :::
 
 ---
@@ -238,7 +237,7 @@ Physicists call it weak entanglement; numerical analysts call it low rank—it i
 ## Matrix-Product States & DMRG {.layout-1-1 columns="46 54"}
 
 ::: left {font-size="0.65em"}
-Repeating the Schmidt SVD at every cut yields a chain of $n$ small tensors—a **Matrix-Product State (MPS)** [@verstraete2008; @oseledets2011]:
+Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-Product State (MPS)** [@verstraete2008; @oseledets2011]:
 
 \[
 \psi_{s_1\dots s_n} = \sum_{\alpha} A^{(1)}_{s_1,\alpha_1} A^{(2)}_{\alpha_1,s_2,\alpha_2} \cdots A^{(n)}_{\alpha_{n-1},s_n}
@@ -393,7 +392,7 @@ Preprint diagrams (arXiv:2611.06552): (a) QTT/MPS, (b) MPO, (c) Kronecker produc
 ::: left {font-size="0.73em"}
 ### Loading: Tensor Cross Interpolation (TCI)
 
-Naive Schmidt (`from_vector`) needs all $2^n$ entries in memory. **TCI** [@oseledets2010cross] learns an MPS from a black-box function using $\mathcal{O}(n\,\chi^2)$ adaptive samples.
+Naive SVD (`from_vector`) needs all $2^n$ entries in memory. **TCI** [@oseledets2010cross] learns an MPS from a black-box function using $\mathcal{O}(n\,\chi^2)$ adaptive samples.
 
 ### Solving SPD systems: DMRG / AMEn
 
