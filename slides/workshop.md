@@ -197,3 +197,240 @@ Caveat: fault-tolerant quantum hardware is still emerging, and loading/reading c
 ::: notes
 [2:00] Why does quantum computing attract so much attention for high-dimensional problems? A classical bit stores 0 or 1, whereas a qubit lives in a superposition alpha|0> + beta|1>. Put n qubits together and the state vector has 2^n complex amplitudes: up to normalization, n qubits can encode an arbitrary vector of length 2^n. Adding just one qubit doubles the capacity—50 qubits already correspond to 18 petabytes. This exponential state space is the foundation of polylogarithmic quantum algorithms. Of course, real quantum hardware is still noisy and I/O is expensive—which raises a natural question: can we capture part of this compression classically today?
 :::
+
+---
+
+## Quantum entanglement & Schmidt decomposition {.layout-1-1 columns="47 53"}
+
+::: left {font-size="0.65em"}
+### Split the register and take an SVD
+
+Splitting $n$ qubits into $L=(s_1\dots s_k)$ and $R=(s_{k+1}\dots s_n)$ gives the **Schmidt decomposition**:
+
+\[
+\psi_{L,R} = \sum_{\alpha=1}^{\chi_k} \lambda_\alpha\, U_{L,\alpha}\, V_{\alpha,R}
+\]
+
+### Two-qubit intuition
+
+- **Product** $|0\rangle \otimes |+\rangle \to \tfrac{1}{\sqrt 2}\bigl(\begin{smallmatrix}1 & 1 \\ 0 & 0\end{smallmatrix}\bigr)$: **rank 1**, unentangled
+- **Bell** $\tfrac{1}{\sqrt 2}(|00\rangle + |11\rangle) \to \tfrac{1}{\sqrt 2}\bigl(\begin{smallmatrix}1 & 0 \\ 0 & 1\end{smallmatrix}\bigr)$: **rank 2**, entangled
+
+### Entanglement = compressibility
+
+Few large singular values $\lambda_\alpha$ $\iff$ low entanglement entropy ($S_{\mathrm{vN}} \le \log_2 \chi$) $\iff$ **compressible**.
+:::
+
+::: right
+![](figures/schmidt_entanglement.svg){fit=contain}
+:::
+
+::: footer
+Physicists call it weak entanglement; numerical analysts call it low rank—it is the same structure.
+:::
+
+::: notes
+[2:00] Not all 2^n-amplitude quantum states are equally hard. If we split the n qubits into left and right halves and take a singular value decomposition—what physicists call the Schmidt decomposition—the number of nonzero singular values chi_k is the Schmidt rank, directly tied to the von Neumann entanglement entropy. A product state has rank 1 and zero entanglement; a Bell state has rank 2. On the right, for a million-entry vector, a smooth Gaussian needs only a handful of singular values while random noise needs all of them.
+:::
+
+---
+
+## Matrix-Product States & DMRG {.layout-1-1 columns="46 54"}
+
+::: left {font-size="0.65em"}
+Repeating the Schmidt SVD at every cut yields a chain of $n$ small tensors—a **Matrix-Product State (MPS)** [@verstraete2008; @oseledets2011]:
+
+\[
+\psi_{s_1\dots s_n} = \sum_{\alpha} A^{(1)}_{s_1,\alpha_1} A^{(2)}_{\alpha_1,s_2,\alpha_2} \cdots A^{(n)}_{\alpha_{n-1},s_n}
+\]
+
+- **Memory:** $2^n \to \mathcal{O}(n\,\chi^2)$ ($n=50, \chi=100$: **8 MB** vs. **18 PB**)
+- **Born in quantum physics:** **DMRG** [@white1992] has simulated weakly entangled quantum systems for decades
+- **Real physical bridge:** every MPS can be prepared on a quantum register with sequential local gates
+- **Honest framing:** a classical **heuristic** capturing polylogarithmic scaling for "weakly quantum" problems
+:::
+
+::: right
+![](figures/mps_qtt_diagram.svg){fit=contain}
+:::
+
+::: footer
+Matrix-Product State (quantum physics) = Tensor Train (applied mathematics).
+:::
+
+::: notes
+[2:30] Repeating the SVD across every bond factorizes the exponential tensor into n small cores A_1 through A_n linked by virtual bonds alpha_k of dimension chi—the bond dimension. Memory collapses from 2^n to O(n chi^2). This is not a new trick: DMRG was discovered over 30 years ago to simulate weakly entangled quantum systems, and was later rediscovered in numerical mathematics as Tensor Trains. Crucially, the connection to quantum computing is physical, not just formal: any MPS can be encoded directly as a quantum state via sequential local gates. Classically, it acts as a powerful heuristic whenever entanglement stays low.
+:::
+
+---
+
+## Entanglement as a compass: classical vs. quantum {.layout-1-1 columns="44 56"}
+
+::: left {font-size="0.67em"}
+### Bounded $\chi$ → Classical QTT wins
+
+- Tensor networks already scale **logarithmically** with $N = 2^n$
+- Exponential memory savings on ordinary laptops/CPUs
+- **Baseline:** any quantum-advantage claim must beat classical QTT
+
+### Exponential $\chi$ → Quantum regime?
+
+- When $\chi \sim 2^{n/2}$, classical compression breaks down
+- This is where a **quantum computer might help**
+- High entanglement is **necessary**, not sufficient (loading & readout still cost)
+:::
+
+::: right
+![](figures/entanglement_compass.svg){fit=contain}
+:::
+
+::: footer
+Bond dimension χ acts as a practical diagnostic separating classical simulability from potential quantum advantage.
+:::
+
+::: notes
+[1:30] Bond dimension chi acts like a compass. If chi stays bounded as we refine the problem, classical tensor networks already give us polylogarithmic scaling—there is no need for a quantum computer, and any claim of quantum advantage must beat this baseline. Only when entanglement grows exponentially does classical compression break down, marking the regime where real quantum hardware might help—provided state preparation and readout do not erase the speedup.
+:::
+
+---
+
+## Functions as quantum states: Quantics (QTT) {.layout-1-1 columns="45 55"}
+
+::: left {font-size="0.68em"}
+Sample $f(x)$ on $N = 2^n$ grid points and write the index $j$ in **binary** [@khoromskij2011b]:
+
+\[
+j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
+\]
+
+- Each bit $s_k \in \{0,1\}$ acts as a **qubit** resolving one length scale:
+  - $s_1$: coarsest split (left vs. right half)
+  - $s_n$: finest grid spacing
+- Multiple variables $f(x, y, \dots)$ simply concatenate qubit registers
+- Every quantum-state compression tool now compresses **engineering fields** [@garcia2021]
+:::
+
+::: right
+![](figures/quantics_dyadic.svg){fit=contain}
+:::
+
+::: footer
+Quantics Tensor Train (QTT): dyadic decomposition maps discretized functions directly to n-qubit quantum amplitudes.
+:::
+
+::: notes
+[2:00] Now we connect back to numerical analysis and engineering. Sample a function f(x) on 2^n grid points and write the index j in binary. Each bit s_k plays the role of a qubit: s_1 resolves the coarsest scale—left versus right half of the domain—while s_n resolves the finest detail. The function values f(x_j) literally become the amplitudes of an n-qubit quantum state. In multiple dimensions we simply stack registers for x, y, z, or extra parameters. This is the Quantics Tensor Train, or QTT, representation.
+:::
+
+---
+
+## Smoothness = low entanglement {.layout-1-1 columns="45 55"}
+
+::: left {font-size="0.66em"}
+Smooth fields have weak correlations between distant length scales:
+
+- **Exponential:** $e^{ax} = \prod_{k=1}^n e^{a s_k / 2^k}$ is an exact **product state** ($\chi = 1$)
+- **Polynomials** of degree $p$: exact rank $\chi \le p + 1$
+- **White noise:** $\chi \sim 2^{n/2}$ (maximally entangled, no compression)
+
+### Rigorous in 1D, empirical in high $d$
+
+- **1D:** bounded QTT rank for smooth functions is **rigorously proven**
+- **High $d$:** smooth fields **empirically** keep low von Neumann entropy $S_{\mathrm{vN}}$ and small $\chi$
+- $2^{40} \approx 10^{12}$ grid points of a smooth field fit in **a few KB**
+:::
+
+::: right
+![](figures/smooth_vs_noise.svg){fit=contain}
+:::
+
+::: footer
+Low entanglement entropy in smooth multivariate functions is what unlocks exponential compression in high dimensions.
+:::
+
+::: notes
+[2:00] Why does this work so well in physics and engineering? Because smooth functions barely entangle coarse and fine scales. The exponential e^{ax} factorizes into a rank-1 product state; any degree-p polynomial has bond dimension at most p+1; smooth Gaussians or sines stay at tiny chi and tiny von Neumann entropy, whereas random noise hits the maximum rank. In 1D, compression of smooth functions is rigorous; in higher dimensions, we observe empirically that smooth multivariate fields keep low von Neumann entropy, allowing grids of 2^40 points to fit in kilobytes.
+:::
+
+---
+
+## Approximate linear algebra in compressed form {.layout-1-1 columns="44 56"}
+
+::: left {font-size="0.65em"}
+Operators become **Matrix-Product Operators (MPOs)**: 4-leg cores $M_1, \dots, M_n$ (input $s_k$, output $t_k$).
+
+| Operation | Exact bond dim. |
+|---|---|
+| Sum $A + B$ | $\chi_A + \chi_B$ |
+| Hadamard $A \odot B$ | $\chi_A\,\chi_B$ |
+| Matrix–vector $M A$ | $\chi_M\,\chi_A$ |
+| Kronecker $A \otimes B$ | **free** ($\chi = 1$) |
+
+### Finite-precision arithmetic
+
+MPS + MPO form a **compressed linear-algebra framework** [@garcia2026]: SVD truncation drops singular values below tolerance $\varepsilon$.
+
+- **Looser $\varepsilon$** $\to$ smaller $\chi$, faster runtime
+- **Tighter $\varepsilon \to 0$** $\to$ approaches dense-vector cost
+:::
+
+::: right
+![](figures/qtt_operations.svg){fit=contain}
+:::
+
+::: footer
+Preprint diagrams (arXiv:2611.06552): (a) QTT/MPS, (b) MPO, (c) Kronecker product, (d) MPO–MPS product, (e) inner product.
+:::
+
+::: notes
+[2:00] Storing a function as an MPS is only useful if we can compute with it without ever decompressing. Linear operators become Matrix-Product Operators—MPOs—shown in panel (b) with input legs s_k and output legs t_k. Sums, elementwise products, matrix-vector contractions, and Kronecker products all act directly on the cores. Because bond dimensions grow after each operation, we apply SVD truncation with a chosen tolerance epsilon. Think of it as finite-precision linear algebra: lower accuracy needs a smaller bond dimension and runs much faster, while pushing precision all the way down eventually approaches dense-vector cost.
+:::
+
+---
+
+## Loading, solving & the SeeMPS library {.layout-1-2 columns="47 53" rows="50 50"}
+
+::: left {font-size="0.73em"}
+### Loading: Tensor Cross Interpolation (TCI)
+
+Naive Schmidt (`from_vector`) needs all $2^n$ entries in memory. **TCI** [@oseledets2010cross] learns an MPS from a black-box function using $\mathcal{O}(n\,\chi^2)$ adaptive samples.
+
+### Solving SPD systems: DMRG / AMEn
+
+Minimizing elastic energy is finding a **quantum ground state** [@white1992; @dolgov2014]:
+
+\[
+\min_{\mathbf{x}} \tfrac{1}{2}\,\mathbf{x}^{\top} A\,\mathbf{x} - \mathbf{b}^{\top}\mathbf{x}
+\;\longleftrightarrow\;
+\min_{|\psi\rangle} \langle\psi|H|\psi\rangle
+\]
+
+### SeeMPS (`pip install seemps`)
+
+Our open-source Python/Cython library [@garcia2026] implementing **MPS-BLAS** (arithmetic, MPOs, truncation) and **MPS-LAPACK** (TCI, DMRG, PDEs).
+:::
+
+::: top-right {font-size="0.54em"}
+```python
+import numpy as np
+from seemps.state import MPS, Strategy, simplify
+
+x = np.linspace(-1, 1, 2**20)
+psi = MPS.from_vector(np.exp(-(x**2)), [2] * 20)
+psi_c = simplify(psi, Strategy(tolerance=1e-8))
+print(psi.max_bond_dimension(), "->",
+      psi_c.max_bond_dimension())
+```
+:::
+
+::: bottom-right
+![](figures/dmrg_sweep.svg){fit=contain}
+:::
+
+::: footer
+SeeMPS: github.com/juanjosegarciaripoll/seemps2 · arXiv:2601.16734
+:::
+
+::: notes
+[2:00] Two algorithms complete our compressed toolbox. First, to load general functions on huge grids without ever building a 2^n array, we use Tensor Cross Interpolation, which samples the function adaptively at O(n chi^2) points. Second, to solve symmetric positive-definite linear systems A x = b, minimizing the quadratic energy is mathematically identical to finding the ground state of a quantum Hamiltonian—solved by DMRG or AMEn sweeps, one core at a time. Everything we just discussed—from compressed MPS/MPO arithmetic to TCI and solvers—is implemented in our open-source Python library SeeMPS, which we are about to use live in Demo 1.
+:::
