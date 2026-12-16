@@ -415,15 +415,15 @@ Scan to follow along live in `notebooks/1_seemps_basics.ipynb`
 :::
 
 ::: overlay {#div21-title type="markdown" x="8.5" y="31" w="46" h="28" z="10" font-size="0.62em"}
-# MPS Chebyshev–Galerkin Method for Linear Elasticity
+# Spectral MPS Method for Linear Elasticity
 :::
 
 ::: overlay {#div21-sub type="markdown" x="8.5" y="61" w="45" h="16" z="10" font-size="0.90em" color="#475569"}
-*Spectral MPS method to evaluate millions of differential equations in a single solve & the bridge to quantum algorithms*
+*Chebyshev-Galerkin MPS method to evaluate millions of differential equations in a single solve & the bridge to quantum algorithms*
 :::
 
-::: overlay {#div21-img type="image" x="58" y="0" w="42" h="100" z="1"}
-![](figures/chebyshev.png){fit=cover focus="50 50"}
+::: overlay {#div21-img type="image" x="56" y="7" w="39" h="86" z="1"}
+![](figures/chebyshev.png){fit=contain}
 :::
 
 ::: overlay {#div21-ref type="markdown" x="5" y="91" w="51" h="6" z="10" font-size="0.54em" color="#64748B"}
