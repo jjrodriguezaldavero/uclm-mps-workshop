@@ -536,21 +536,22 @@ $$
 
 ---
 
-## The big payoff: solving millions of problems at once {.layout-1-1 columns="45 55"}
+## Parametric PDEs: solving millions of problems at once {.layout-1-1 columns="45 55"}
 
 ::: left {font-size="0.67em"}
 ### Parameters as extra coordinates
 
-Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load positions, or random inputs $\boldsymbol{\xi} = (\xi_1, \dots, \xi_p)$ to extra tensor coordinates:
+Promote design variables, material properties $(E, \nu)$, load positions, or random inputs\
+$\boldsymbol{\xi} = (\xi_1, \dots, \xi_p)$ to extra coordinates:
 
 \[
 \mathbf{u}(\mathbf{x}) \;\longrightarrow\; \mathbf{u}(\mathbf{x},\, \xi_1, \dots, \xi_p)
 \]
 
 - Parameters enter $\mathbb{C}(\mathbf{x},\boldsymbol{\xi})$ and $\mathbf{f}(\mathbf{x},\boldsymbol{\xi})$ with **no derivatives along $\boldsymbol{\xi}$**
-- Whenever the solution varies smoothly across designs, the entire family compresses into a **single MPS**
-- **One solve** replaces $N_\xi^{\,p}$ separate runs—cost scales with bond dimension $\chi$, not total configurations
-- Extract any design $\mathbf{u}(\mathbf{x}, \boldsymbol{\xi}^*)$ or statistical moments ($\mathbb{E}[\mathbf{u}], \mathrm{Var}[\mathbf{u}]$) instantaneously
+- The entire family compresses into a **single MPS**: a single solve replaces *all* configurations
+- The cost scales with bond dimension $\chi$ rather than the configuration count
+- Extract any design $\mathbf{u}(\mathbf{x}, \boldsymbol{\xi}^*)$ or statistical moments $\left(\mathbb{E}[\mathbf{u}], \mathrm{Var}[\mathbf{u}]\right)$ instantaneously
 :::
 
 ::: right
@@ -588,7 +589,7 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 :::
 
 ::: overlay {#c20-txt type="markdown" x="54.5" y="20.4" w="39" h="12.5" z="10" font-size="0.71em"}
-- **6 parameters** ($L, H, W, E, \nu_{\mathrm{P}}, K$): $16^6 \approx \mathbf{1.7\times 10^7}$ designs [@rodriguezaldavero2026galerkin]
+- **6 parameters** ($L, H, W, E, \nu, K$): $16^6 \approx \mathbf{1.7\times 10^7}$ designs [@rodriguezaldavero2026galerkin]
 - **92 s** all-at-once (vs. ~290 days one by one)
 - **384 GiB $\to$ 6 MiB** compressed MPS
 :::
@@ -635,31 +636,31 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 
 ---
 
-## Strengths, limitations and quantum computing {.layout-free}
+## Outline {.layout-free}
 
 ::: overlay {#s22-title type="markdown" x="5" y="4.5" w="90" h="9" z="10"}
-## Strengths, limitations and quantum computing
+## Outline
 :::
 
 ::: overlay {#s22-left type="markdown" x="5" y="16" w="42" h="46" z="10" font-size="0.86em"}
-### Strengths & limitations
+### Strengths and limitations
 
 - **Best suited for:** smooth fields, compressible and coercive SPD operators
-- **Where classical FEM still wins:** sharp cracks, stress singularities, and complex unstructured geometries
-- MPS complements—does not replace—standard computational mechanics toolchains
+- **Sweet spot:** high-dimensional smooth problems (parametric design, UQ, inverse problems) where classical grid-based methods hit the memory wall
+- **Where classical FEM still wins:** sharp cracks, stress singularities, and complex unstructured geometries where global spectral bases fail
 :::
 
 ::: overlay {#s22-right type="markdown" x="50" y="16" w="45" h="46" z="10" font-size="0.86em"}
-### Starting point for quantum algorithms
+### Prospects in quantum computing
 
-The MPS formulation is a starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:d
+The MPS formulation is a starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:
 
-- Built on standard quantum primitives: **block encodings** and **quantum linear-system algorithms (QLSAs/QSVT)**
+- Built on standard quantum primitives: **block encodings** and **quantum linear-system algorithms**
 - **MPS as a data-loading procedure:** load classical data by compiling MPS states into quantum circuits
-- Bond dimension $\chi$ separates classical from quantum advantage
+- Bond dimensions $\chi$ may separate classical from quantum advantage!
 :::
 
-::: overlay {#s22-img type="image" x="6" y="64.5" w="88" h="25" z="2"}
+::: overlay {#s22-img type="image" x="6" y="54.5" w="88" h="35" z="2"}
 ![](figures/quantum_bridge.svg){fit=contain}
 :::
 
@@ -725,7 +726,7 @@ Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
 ::: overlay {#q-ack type="markdown" x="6" y="40" w="52" h="28" z="10" font-size="0.78em" color="#1E293B"}
 ### Acknowledgements
 
-Many thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the kind invitation.
+Thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the kind invitation.
 
 This work received funding from the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`), CSIC Interdisciplinary Thematic
 Platform on Quantum Technologies (PTI-QTEP+) and the State Research Agency through Project No. PDC2022-133486-I00
@@ -733,12 +734,4 @@ Platform on Quantum Technologies (PTI-QTEP+) and the State Research Agency throu
 
 ::: overlay {#q-qec type="image" x="6" y="69" w="28" h="14" z="10"}
 ![](figures/qec4qea.png){fit=contain}
-:::
-
-::: overlay {#q-qrbox type="shape" shape="rectangle" x="65" y="24" w="28" h="49.8" z="1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" rx="14"}
-:::
-
-::: overlay {#q-qrtxt type="markdown" x="67" y="43" w="24" h="14" z="10" font-size="0.80em" color="#64748B" align="center"}
-**QR PLACEHOLDER**  
-*Slides & Notebooks*
 :::
