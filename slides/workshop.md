@@ -501,30 +501,30 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 ## From the weak form to MPS
 :::
 
-::: overlay {#pipe-img type="image" x="4" y="16" w="92" h="37" z="2"}
+::: overlay {#pipe-img type="image" x="4" y="15.5" w="92" h="38" z="2"}
 ![](figures/pipeline.svg){fit=contain}
 :::
 
-::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="56.5" w="44" h="29" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
+::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="57.5" w="44" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
-::: overlay {#pipe-eqacc type="shape" shape="rectangle" x="5" y="56.5" w="0.8" h="29" z="2" fill="#2B5B84" stroke="none"}
+::: overlay {#pipe-eqacc type="shape" shape="rectangle" x="5" y="57.5" w="0.8" h="22.5" z="2" fill="#2B5B84" stroke="none"}
 :::
 
-::: overlay {#pipe-eqH type="markdown" x="7.5" y="58" w="40" h="7" z="10" font-size="0.72em" color="#2B5B84"}
+::: overlay {#pipe-eqH type="markdown" x="7.5" y="59" w="40" h="6" z="10" font-size="0.72em" color="#2B5B84"}
 ### Discretized Galerkin system [@rodriguezaldavero2026galerkin]
 :::
 
-::: overlay {#pipe-eqL type="markdown" x="7.5" y="66.5" w="40" h="17" z="10" font-size="0.88em"}
+::: overlay {#pipe-eqL type="markdown" x="7.5" y="65.8" w="40" h="13.5" z="10" font-size="0.90em"}
 $$
 \begin{aligned}
-A_{\mu\nu} &= D_\alpha^{\top}\, G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}] \\[6pt]
+A_{\mu\nu} &= D_\alpha^{\top}\, G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}] \\[5pt]
 b_\mu &= G\,\hat{f}_\mu, \qquad G[a] = G\,Q(\hat{a})
 \end{aligned}
 $$
 :::
 
-::: overlay {#pipe-eqR type="markdown" x="52" y="57.5" w="43" h="30" z="10" font-size="0.74em"}
+::: overlay {#pipe-eqR type="markdown" x="52.5" y="57.5" w="42.5" h="26" z="10" font-size="0.74em"}
 ### Building blocks (compact 1D MPOs)
 
 - $D_\alpha$: Chebyshev differentiation along coordinate $\alpha$
@@ -580,23 +580,23 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 ## Results: 17 million 3D cantilever designs
 :::
 
-::: overlay {#c20-diag type="image" x="4" y="13" w="48" h="28" z="2"}
+::: overlay {#c20-diag type="image" x="5" y="13.5" w="45" h="27" z="2"}
 ![](figures/cantilever_diagram.svg){fit=contain}
 :::
 
-::: overlay {#c20-bg type="shape" shape="rectangle" x="54" y="15.5" w="41" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
+::: overlay {#c20-bg type="shape" shape="rectangle" x="52" y="19" w="43" h="14.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
-::: overlay {#c20-acc type="shape" shape="rectangle" x="54" y="15.5" w="0.8" h="22.5" z="2" fill="#2B5B84" stroke="none"}
+::: overlay {#c20-acc type="shape" shape="rectangle" x="52" y="19" w="0.8" h="14.5" z="2" fill="#2B5B84" stroke="none"}
 :::
 
-::: overlay {#c20-txt type="markdown" x="56.5" y="17" w="37" h="20" z="10" font-size="0.68em"}
+::: overlay {#c20-txt type="markdown" x="54.5" y="20.4" w="39" h="12.5" z="10" font-size="0.71em"}
 - **6 parameters** ($L, H, W, E, \nu_{\mathrm{P}}, K$): $16^6 \approx \mathbf{1.7\times 10^7}$ designs [@rodriguezaldavero2026galerkin]
 - **92 s** all-at-once (vs. ~290 days one by one)
 - **384 GiB $\to$ 6 MiB** compressed MPS
 :::
 
-::: overlay {#c20-fig type="image" x="3" y="42" w="94" h="49.5" z="2"}
+::: overlay {#c20-fig type="image" x="3" y="41.5" w="94" h="50" z="2"}
 ![](figures/paper_cantilever_design.png){fit=contain}
 :::
 
@@ -612,23 +612,23 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 ## Results: 10D stochastic elasticity (UQ)
 :::
 
-::: overlay {#c21-diag type="image" x="4" y="13" w="48" h="28" z="2"}
+::: overlay {#c21-diag type="image" x="5" y="13.5" w="45" h="27" z="2"}
 ![](figures/stochastic_cube_diagram.svg){fit=contain}
 :::
 
-::: overlay {#c21-bg type="shape" shape="rectangle" x="54" y="15.5" w="41" h="22.5" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1.2" rx="10"}
+::: overlay {#c21-bg type="shape" shape="rectangle" x="52" y="19" w="43" h="14.5" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1.2" rx="10"}
 :::
 
-::: overlay {#c21-acc type="shape" shape="rectangle" x="54" y="15.5" w="0.8" h="22.5" z="2" fill="#0F766E" stroke="none"}
+::: overlay {#c21-acc type="shape" shape="rectangle" x="52" y="19" w="0.8" h="14.5" z="2" fill="#0F766E" stroke="none"}
 :::
 
-::: overlay {#c21-txt type="markdown" x="56.5" y="17" w="37" h="20" z="10" font-size="0.68em"}
+::: overlay {#c21-txt type="markdown" x="54.5" y="20.4" w="39" h="12.5" z="10" font-size="0.71em"}
 - **10 random fields:** $8^{10} \approx \mathbf{10^9}$ configs at once [@rodriguezaldavero2026galerkin]
 - **12 TiB $\to$ 5 MiB** ($2.4\times 10^6\times$ compression)
 - Exact $\mathbb{E}[\mathbf{u}]$ and $\mathrm{Std}[\mathbf{u}]$ — **no Monte Carlo noise**
 :::
 
-::: overlay {#c21-fig type="image" x="3" y="42" w="94" h="49.5" z="2"}
+::: overlay {#c21-fig type="image" x="3" y="41.5" w="94" h="50" z="2"}
 ![](figures/paper_stochastic.png){fit=contain}
 :::
 
