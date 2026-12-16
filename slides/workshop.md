@@ -1,6 +1,6 @@
 ---
 title: "Quantum-Inspired Numerical Methods for Computational Mechanics"
-subtitle: "From Quantum States to Linear Elasticity PDEs with Tensor Networks"
+subtitle: "From Quantum States to Linear Elasticity using Tensor Networks"
 author: Juan José Rodríguez-Aldavero
 event: UCLM Solid Mechanics Seminar · Online Workshop
 aspect-ratio: "16:9"
@@ -36,16 +36,17 @@ defaults:
 :::
 
 ::: overlay {#subtitle-box type="markdown" x="5" y="36" w="85" h="12" z="10" font-size="1.05em"}
-*From Quantum Computing to Linear Elasticity PDEs with Tensor Networks*  
-*An introduction to SeeMPS for quantum-inspired numerical problems*
+*From Quantum Computing to Linear Elasticity using Tensor Networks*  
+*A hands-on introduction to SeeMPS*
 :::
 
 ::: overlay {#meta-box type="markdown" x="5" y="64" w="44" h="30" z="10" font-size="0.92em"}
 **Juan José Rodríguez-Aldavero**  
-QuARC · Institute of Fundamental Physics (IFF-CSIC)
+Quantum Advanced Research Center (QuARC)
+Institute of Fundamental Physics (IFF-CSIC)
 
 Joint work with **Ángel de la Rosa Velasco** (URJC)  
-and **Juan José García-Ripoll** (IFF-CSIC)
+and **Juan José García-Ripoll** (QuARC · IFF-CSIC)
 
 UCLM Solid Mechanics Group · Online Workshop  
 December 18, 2026
@@ -53,10 +54,10 @@ December 18, 2026
 
 ---
 
-## Roadmap {.layout-free}
+## Outline {.layout-free}
 
 ::: overlay {#roadmap-title type="markdown" x="5" y="5" w="90" h="10" z="10"}
-## Roadmap
+## Outline
 :::
 
 ::: overlay {#bar1-bg type="shape" shape="rectangle" x="5" y="18" w="90" h="16" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1"}
@@ -82,7 +83,7 @@ Introduction to our Python library: SVD compression, finite-precision compressed
 ::: overlay {#bar3-acc type="shape" shape="rectangle" x="5" y="55" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
 ::: overlay {#bar3-txt type="markdown" x="8.5" y="57.5" w="84" h="11.5" z="10" font-size="0.93em"}
-**2.1 · Theory — Spectral Linear Elasticity & All-at-Once Solves** *(`arXiv:2611.06552`)*  
+**2.1 · Theory — Spectral PDEs & Parametric (all-at-once) Solutions** *(`arXiv:2611.06552`)*  
 Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin as an MPS/MPO system, solving millions of designs at once with tensor network solvers (DMRG / AMEn), and benchmarks.
 :::
 
@@ -92,7 +93,7 @@ Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin as an MPS
 :::
 ::: overlay {#bar4-txt type="markdown" x="8.5" y="76" w="84" h="11.5" z="10" font-size="0.93em"}
 **2.2 · Practice — Parametric Linear Elasticity Live Demo** *(`2_parametric_mechanics.ipynb`)*  
-Solving an elastic plate for all load positions at once with our method, interactive exploration, and dense speedup benchmark.
+Solving an elastic plate for thousands of load positions all-at-once with our method, interactive exploration, and benchmarks.
 :::
 
 ---
@@ -212,7 +213,7 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 - **Memory:** $2^n \to \mathcal{O}(n\,\chi^2)$\
 ($n=50, \chi=100$: **18 PB** $\to$ **8 MB**)
 - **Born in quantum physics:** **DMRG (1992)** [@white1992] has simulated weakly entangled quantum systems (e.g. 1D spin chains) for decades
-- **Natural bridge to quantum computing:** every MPS can be prepared on a quantum register with sequential local gates
+- **Natural bridge to quantum computing:** every MPS can be prepared on a quantum register efficiently
 - **Classical heuristic:** captures polylogarithmic scaling for "weakly quantum" problems
 :::
 
@@ -274,20 +275,20 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
 
 ---
 
-## Smoothness = low entanglement {.layout-1-1 columns="45 55"}
+## Smoothness $\approx$ low entanglement {.layout-1-1 columns="45 55"}
 
 ::: left {font-size="0.66em"}
-Smooth functions have weak correlations and admit efficient MPS representations:
+Smooth functions have low entanglement and admit efficient MPS representations:
 
 - **Exponential:** $e^{ax}$ is a product state ($\chi = 1$)
 - **Polynomials:** degree $p \to \chi \le p + 1$
 - **Noise:** $\chi \sim 2^n$ (no compression)
 
-### Rigorous in 1D, empirical in high $d$
+### Rigorous in 1D, empirical in high D
 
 - **1D:** bounded MPS rank for smooth functions is **rigorously proven**
-- **High $d$:** smooth fields **empirically** keep small $\chi$
-- $2^{40} \approx 10^{12}$ grid points of a smooth field fit in **a few KB**
+- **High D:** smooth fields **empirically** keep small $\chi$
+- **Exponential compression:** $2^{40} \approx 10^{12}$ grid points of a smooth field fit in **a few KB**
 :::
 
 ::: right
@@ -296,10 +297,11 @@ Smooth functions have weak correlations and admit efficient MPS representations:
 
 ---
 
-## Approximate linear algebra in compressed form {.layout-1-1 columns="44 56"}
+## Approximate MPS linear algebra {.layout-1-1 columns="44 56"}
 
 ::: left {font-size="0.65em"}
-Operators become **Matrix-Product Operators (MPOs)**: 4-leg cores $M_1, \dots, M_n$ (input $s_k$, output $t_k$).
+Matrices become **Matrix-Product Operators (MPOs)**.\
+MPO and MPS admit algebraic operations:
 
 | Operation | Exact bond dim. |
 |---|---|
@@ -310,10 +312,10 @@ Operators become **Matrix-Product Operators (MPOs)**: 4-leg cores $M_1, \dots, M
 
 ### Finite-precision arithmetic
 
-MPS + MPO form a **compressed linear-algebra framework** [@garcia2026]: SVD truncation drops singular values below tolerance $\varepsilon$.
+MPS + MPO form an **approximate linear-algebra framework** [@garcia2026]: SVD truncation drops singular values below tolerance $\varepsilon$.
 
-- **Looser $\varepsilon$** $\to$ smaller $\chi$, faster runtime
-- **Tighter $\varepsilon \to 0$** $\to$ approaches dense-vector cost
+- **Looser $\varepsilon$:** smaller $\chi$, less accurate and faster
+- **Tighter $\varepsilon \to 0$:** larger $\chi$, exact but slower
 :::
 
 ::: right
@@ -326,26 +328,27 @@ MPS + MPO form a **compressed linear-algebra framework** [@garcia2026]: SVD trun
 
 ---
 
-## Loading, solving & the SeeMPS library {.layout-1-2 columns="47 53" rows="50 50"}
+## MPS algorithms and the SeeMPS library {.layout-1-2 columns="47 53" rows="50 50"}
 
-::: left {font-size="0.73em"}
-### Loading: Tensor Cross Interpolation (TCI)
+::: left {font-size="0.69em"}
+#### Loading functions: Tensor Cross-Interpolation
 
-Naive SVD (`from_vector`) needs all $2^n$ entries in memory. **TCI** [@oseledets2010cross] learns an MPS from a black-box function using $\mathcal{O}(n\,\chi^2)$ adaptive samples.
+Naive SVD needs all $2^n$ entries in memory.\
+**TCI** [@oseledets2010cross] learns an MPS from a black-box function by querying $\mathcal{O}(n\,\chi^2)$ samples.
 
-### Solving SPD systems: DMRG / AMEn
+#### Solving linear systems: DMRG / AMEn
 
-Minimizing elastic energy is finding a **quantum ground state** [@white1992; @dolgov2014]:
+Solve $A\mathbf{x} = \mathbf{b}$ directly in compressed MPS/MPO form by optimizing **one core at a time** [@white1992; @dolgov2014]:
 
 \[
-\min_{\mathbf{x}} \tfrac{1}{2}\,\mathbf{x}^{\top} A\,\mathbf{x} - \mathbf{b}^{\top}\mathbf{x}
-\;\longleftrightarrow\;
-\min_{|\psi\rangle} \langle\psi|H|\psi\rangle
+\min_{\mathbf{x}\in\mathrm{MPS}} \|A\mathbf{x} - \mathbf{b}\|^2
+\;\text{ or }\;
+\min_{\mathbf{x}\in\mathrm{MPS}} \bigl(\tfrac{1}{2}\mathbf{x}^{\top} A\mathbf{x} - \mathbf{b}^{\top}\mathbf{x}\bigr)
 \]
 
 ### SeeMPS (`pip install seemps`)
 
-Our open-source Python/Cython library [@garcia2026] implementing **MPS-BLAS** (arithmetic, MPOs, truncation) and **MPS-LAPACK** (TCI, DMRG, PDEs).
+Our open-source Python/Cython library [@garcia2026] implementing **MPS-BLAS** (arithmetic) and **MPS-LAPACK** (TCI, DMRG, PDEs).
 :::
 
 ::: top-right {font-size="0.54em"}
@@ -367,4 +370,237 @@ print(psi.max_bond_dimension(), "->",
 
 ::: footer
 [3] White, *PRL* 69 (1992) · [6] García-Molina et al., arXiv:2601.16734 (2026) · [7] Oseledets & Tyrtyshnikov, *LAA* 432 (2010) · [8] Dolgov & Savostyanov, *SISC* 36 (2014)
+:::
+
+---
+
+# 1.2 · Practice {.layout-free}
+
+::: overlay {#div12-acc type="shape" shape="rectangle" x="5" y="23" w="0.9" h="50" z="2" fill="#0F766E" stroke="none"}
+:::
+
+::: overlay {#div12-tag type="markdown" x="8.5" y="22" w="40" h="8" z="10" font-size="0.95em" color="#0F766E"}
+**BLOCK 1.2 · PRACTICE**
+:::
+
+::: overlay {#div12-title type="markdown" x="8.5" y="31" w="42" h="28" z="10" font-size="0.68em"}
+# Hands-on Live Demo with SeeMPS
+:::
+
+::: overlay {#div12-sub type="markdown" x="8.5" y="61" w="41" h="14" z="10" font-size="0.90em" color="#475569"}
+*Notebook:* `notebooks/1_seemps_basics.ipynb`
+:::
+
+::: overlay {#div12-box type="shape" shape="rectangle" x="54" y="18" w="41" h="64" z="1" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" rx="14"}
+:::
+
+::: overlay {#div12-list type="markdown" x="57" y="23" w="35" h="55" z="10" font-size="0.80em"}
+### What we will run live
+
+1. **Exact product state ($\chi = 1$)**\
+   Encode $e^{ax}$ on $2^{40} \approx 10^{12}$ grid points using just 80 numbers.
+
+2. **Finite-precision MPS / MPO algebra**\
+   Load functions via SVD, vary tolerance $\varepsilon$ ($\chi$ vs. error), and apply an MPO without decompressing.
+
+3. **Scaling up with TCI**\
+   Bypass the memory wall by learning 1D ($2^{40}$) and 2D ($2^{20}\times 2^{20}$) fields from adaptive samples.
+:::
+
+---
+
+# 2.1 · Theory {.layout-free}
+
+::: overlay {#div21-acc type="shape" shape="rectangle" x="5" y="23" w="0.9" h="50" z="2" fill="#2B5B84" stroke="none"}
+:::
+
+::: overlay {#div21-tag type="markdown" x="8.5" y="22" w="40" h="8" z="10" font-size="0.95em" color="#2B5B84"}
+**BLOCK 2.1 · THEORY**
+:::
+
+::: overlay {#div21-title type="markdown" x="8.5" y="31" w="43" h="28" z="10" font-size="0.66em"}
+# Chebyshev–Galerkin PDEs in MPS Form
+:::
+
+::: overlay {#div21-sub type="markdown" x="8.5" y="61" w="42" h="16" z="10" font-size="0.90em" color="#475569"}
+*Linear elasticity, solving millions of designs at once & the bridge to quantum algorithms*
+:::
+
+::: overlay {#div21-img type="image" x="53" y="22" w="43" h="54" z="2"}
+![](figures/cantilever_diagram.svg){fit=contain}
+:::
+
+::: overlay {#div21-ref type="markdown" x="5" y="91" w="85" h="6" z="10" font-size="0.54em" color="#64748B"}
+Based on Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, *arXiv:2611.06552* (2026)
+:::
+
+---
+
+## Small-strain linear elasticity & weak form {.layout-1-1 columns="48 52"}
+
+::: left {font-size="0.65em"}
+### Boundary-value problem
+
+For displacement $\mathbf{u}(\mathbf{x})$ with heterogeneous stiffness $\mathbb{C}(\mathbf{x})$ and strain $\boldsymbol{\varepsilon}(\mathbf{u}) = \tfrac{1}{2}(\nabla\mathbf{u} + \nabla\mathbf{u}^{\top})$:
+
+\[
+-\nabla\cdot\big(\mathbb{C}(\mathbf{x}):\boldsymbol{\varepsilon}(\mathbf{u})\big) = \mathbf{f}(\mathbf{x}) \quad \text{in }\Omega
+\]
+
+subject to **mixed boundary conditions**: clamped ($\Gamma_{\mathrm{D}}$), prescribed tractions ($\Gamma_{\mathrm{N}}$), and elastic supports ($\Gamma_{\mathrm{R}}$).
+
+### Weak formulation = energy minimization
+
+Find $\mathbf{u}\in\mathcal{V}$ such that $a(\mathbf{u},\mathbf{v}) = \ell(\mathbf{v})$ for all test fields $\mathbf{v}\in\mathcal{V}_0$:
+
+\[
+a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mathbb{C}:\boldsymbol{\varepsilon}(\mathbf{u})\,\mathrm{d}\mathbf{x} + \int_{\Gamma_{\mathrm{R}}} \mathbf{v}\cdot S\mathbf{u}\,\mathrm{d}S
+\]
+
+- **Symmetric positive-definite (SPD):** solving $a(\mathbf{u},\mathbf{v})=\ell(\mathbf{v})$ minimizes the total elastic potential energy $\tfrac{1}{2}a(\mathbf{u},\mathbf{u}) - \ell(\mathbf{u})$
+:::
+
+::: right
+![](figures/elasticity_weak_form.svg){fit=contain}
+:::
+
+---
+
+## Why Chebyshev–Galerkin? {.layout-1-1 columns="47 53"}
+
+::: left {font-size="0.62em"}
+### 1. Why Galerkin (not finite differences)?
+
+- Variational MPS solvers (DMRG / AMEn) are built for **symmetric operators**
+- Galerkin preserves the **SPD** variational structure of elasticity naturally [@rodriguezaldavero2026galerkin]
+
+### 2. Why a global spectral basis?
+
+- MPS targets **smooth fields** (small bond dimension $\chi$)
+- A spectral basis exploits that smoothness a second time for **exponential convergence**
+
+### 3. Why Chebyshev (not Fourier)?
+
+- Engineering structures are **non-periodic** (clamped walls, tractions, elastic supports)
+- Chebyshev basis recombination enforces mixed BCs cleanly without Gibbs oscillations
+:::
+
+::: right
+![](figures/chebyshev_vs_fd.svg){fit=contain}
+:::
+
+::: footer
+[9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
+:::
+
+---
+
+## From weak form to MPS/MPO: high-level pipeline {.layout-free}
+
+::: overlay {#pipe-title type="markdown" x="5" y="5" w="90" h="10" z="10"}
+## From weak form to MPS/MPO: high-level pipeline
+:::
+
+::: overlay {#pipe-img type="image" x="4" y="17" w="92" h="38" z="2"}
+![](figures/pipeline.svg){fit=contain}
+:::
+
+::: overlay {#pipe-txt type="markdown" x="5" y="58" w="90" h="30" z="10" font-size="0.74em"}
+- **Data loading:** heterogeneous stiffness $\mathbb{C}(\mathbf{x})$, curved-domain Jacobians, and loads $\mathbf{f}(\mathbf{x})$ enter directly as compressed MPS (via TCI + DCT).
+- **Factorized MPO assembly:** 1D spectral derivatives, integration, and boundary blocks combine via Kronecker products into an **SPD MPO $A^{\mathrm{hom}}$**—no dense matrix is ever assembled [@rodriguezaldavero2026galerkin].
+- **Variational solve:** DMRG / AMEn solves $A^{\mathrm{hom}}\hat{\mathbf{u}}^{\mathrm{hom}} = \mathbf{b}^{\mathrm{hom}}$ one core at a time (full derivation in `arXiv:2611.06552`).
+:::
+
+::: overlay {#pipe-ref type="markdown" x="5" y="91.5" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
+[9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
+:::
+
+---
+
+## The big payoff: solving millions of problems at once {.layout-1-1 columns="45 55"}
+
+::: left {font-size="0.67em"}
+### Parameters as extra coordinates
+
+Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load positions, or random inputs $\boldsymbol{\xi} = (\xi_1, \dots, \xi_p)$ to extra tensor coordinates:
+
+\[
+\mathbf{u}(\mathbf{x}) \;\longrightarrow\; \mathbf{u}(\mathbf{x},\, \xi_1, \dots, \xi_p)
+\]
+
+- Parameters enter $\mathbb{C}(\mathbf{x},\boldsymbol{\xi})$ and $\mathbf{f}(\mathbf{x},\boldsymbol{\xi})$ with **no derivatives along $\boldsymbol{\xi}$**
+- Whenever the solution varies smoothly across designs, the entire family compresses into a **single MPS**
+- **One solve** replaces $N_\xi^{\,p}$ separate runs—cost scales with bond dimension $\chi$, not total configurations
+- Extract any design $\mathbf{u}(\mathbf{x}, \boldsymbol{\xi}^*)$ or statistical moments ($\mathbb{E}[\mathbf{u}], \mathrm{Var}[\mathbf{u}]$) instantaneously
+:::
+
+::: right
+![](figures/all_at_once_mps.svg){fit=contain}
+:::
+
+---
+
+## Results: spectral accuracy in 3D linear elasticity {.layout-1}
+
+::: core
+![](figures/paper_3d_benchmark.png){fit=contain}
+:::
+
+::: footer
+[9] Rodríguez-Aldavero et al., arXiv:2611.06552 (2026) · 3D variable-modulus elasticity: errors $< 10^{-8}$ beating FEniCSx $Q_2/Q_4$ at high accuracy. Caveat: FEM/FD remain cheaper at moderate accuracy ($10^{-2}$–$10^{-3}$).
+:::
+
+---
+
+## Results: 17 million 3D designs & 10D uncertainty {.layout-1-1 columns="36 64"}
+
+::: left {font-size="0.66em"}
+### 6-parameter 3D cantilever [@rodriguezaldavero2026galerkin]
+
+- Parameters: $L, H, W, E, \nu_{\mathrm{P}}, K$\
+  ($16^6 \approx \mathbf{1.7\times 10^7}$ 3D designs)
+- **One 92 s solve** vs. ~290 days solved one by one
+- **384 GiB $\to$ 6 MiB** compressed MPS
+
+### 10D stochastic elasticity
+
+- 10 random material fields\
+  ($8^{10} \approx 10^9$ configurations)
+- **12 TiB $\to$ 5 MiB** ($2.4\times 10^6\times$ compression) with spectral error decay
+:::
+
+::: right
+![](figures/paper_cantilever_design.png){fit=contain}
+:::
+
+::: footer
+[9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
+:::
+
+---
+
+## Scope, limitations & the bridge to quantum algorithms {.layout-1-1 columns="44 56"}
+
+::: left {font-size="0.66em"}
+### Honest scope & limitations
+
+- **Best suited for:** smooth fields, smooth/mapped geometries, low-rank compressibility, and coercive SPD operators
+- **Where classical FEM / meshfree still win:** sharp cracks, stress singularities, contact, and complex unstructured CAD meshes
+- MPS complements—does not replace—standard computational mechanics toolchains
+:::
+
+::: right {font-size="0.65em"}
+### Direct bridge to quantum algorithms *(work in progress)*
+
+The same Chebyshev–Galerkin factorization maps cleanly to **quantum linear-system algorithms (QLSAs)** [@harrow2009; @gilyen2019]:
+
+- **Block encoding** preserves the 1D spectral factors + pointwise $\mathbb{C}(\mathbf{x},\boldsymbol{\xi})$ on $\mathcal{O}(\log N_{\mathrm{dof}})$ qubits
+- **Folded preconditioning:** effective condition number bounded by **material contrast alone** (independent of $N, d, p$)
+- Direct readout of **structural compliance** $J = \mathbf{b}^{\top}A^{-1}\mathbf{b}$; classical MPS rank $\chi$ diagnoses when quantum hardware helps
+
+![](figures/quantum_bridge.svg)
+:::
+
+::: footer
+[10] Harrow, Hassidim & Lloyd, *PRL* 103 (2009) · [11] Gilyén et al., *STOC* (2019)
 :::
