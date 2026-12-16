@@ -495,10 +495,10 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 
 ---
 
-## From weak form to MPS/MPO: high-level pipeline {.layout-free}
+## From weak form to MPS/MPO {.layout-free}
 
 ::: overlay {#pipe-title type="markdown" x="5" y="5" w="90" h="10" z="10"}
-## From weak form to MPS/MPO: high-level pipeline
+## From weak form to MPS/MPO
 :::
 
 ::: overlay {#pipe-img type="image" x="4" y="16" w="92" h="37" z="2"}
@@ -574,49 +574,65 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 
 ---
 
-## Results: 17 million 3D cantilever designs {.layout-2-1 columns="36 64" rows="38 62"}
+## Results: 17 million 3D cantilever designs {.layout-free}
 
-::: top-left
+::: overlay {#c20-title type="markdown" x="5" y="4.5" w="90" h="9" z="10"}
+## Results: 17 million 3D cantilever designs
+:::
+
+::: overlay {#c20-diag type="image" x="5" y="13.5" w="35" h="19.5" z="2"}
 ![](figures/cantilever_diagram.svg){fit=contain}
 :::
 
-::: bottom-left {font-size="0.68em"}
-### 6-parameter 3D elasticity [@rodriguezaldavero2026galerkin]
-
-- **6 design parameters:** $L, H, W, E, \nu_{\mathrm{P}}, K$\
-  ($16^6 \approx \mathbf{1.7\times 10^7}$ 3D designs)
-- **One 92 s solve** vs. ~290 days solved one by one
-- **384 GiB $\to$ 6 MiB** compressed MPS
-- Instant design maps & tip-deflection contours $\delta(\boldsymbol{\xi})$
+::: overlay {#c20-bg type="shape" shape="rectangle" x="43" y="14.5" w="52" h="16.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
-::: right
+::: overlay {#c20-acc type="shape" shape="rectangle" x="43" y="14.5" w="0.8" h="16.5" z="2" fill="#2B5B84" stroke="none"}
+:::
+
+::: overlay {#c20-txt type="markdown" x="45.5" y="15.5" w="48" h="15" z="10" font-size="0.69em"}
+- **6 parameters** ($L, H, W, E, \nu_{\mathrm{P}}, K$): $16^6 \approx \mathbf{1.7\times 10^7}$ 3D designs [@rodriguezaldavero2026galerkin]
+- **One 92 s solve** vs. ~290 days solved one by one
+- **384 GiB $\to$ 6 MiB** MPS — instant tip-deflection maps $\delta(\boldsymbol{\xi})$
+:::
+
+::: overlay {#c20-fig type="image" x="3" y="33" w="94" h="58" z="2"}
 ![](figures/paper_cantilever_design.png){fit=contain}
 :::
 
-::: footer
+::: overlay {#c20-ref type="markdown" x="5" y="92.5" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
 [9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
 :::
 
 ---
 
-## Results: 10D stochastic elasticity (UQ) {.layout-1-1 columns="35 65"}
+## Results: 10D stochastic elasticity (UQ) {.layout-free}
 
-::: left {font-size="0.68em"}
-### 10 random material fields [@rodriguezaldavero2026galerkin]
-
-- 3D elastic cube with spatially varying stiffness parameterized by **$M = 10$ random variables**
-- **$8^{10} \approx 10^9$** stochastic configurations solved simultaneously
-- **12 TiB $\to$ 5 MiB** (**$2.4\times 10^6\times$** memory compression)
-- Direct computation of mean $\mathbb{E}[\mathbf{u}]$ and standard deviation $\mathrm{Std}[\mathbf{u}]$ with **no Monte Carlo noise**
-- Spectral convergence in $N_\xi$ with bounded bond dimension $\chi_{\max} \approx 200$
+::: overlay {#c21-title type="markdown" x="5" y="4.5" w="90" h="9" z="10"}
+## Results: 10D stochastic elasticity (UQ)
 :::
 
-::: right
+::: overlay {#c21-diag type="image" x="5" y="13.5" w="35" h="19.5" z="2"}
+![](figures/stochastic_cube_diagram.svg){fit=contain}
+:::
+
+::: overlay {#c21-bg type="shape" shape="rectangle" x="43" y="14.5" w="52" h="16.5" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1.2" rx="10"}
+:::
+
+::: overlay {#c21-acc type="shape" shape="rectangle" x="43" y="14.5" w="0.8" h="16.5" z="2" fill="#0F766E" stroke="none"}
+:::
+
+::: overlay {#c21-txt type="markdown" x="45.5" y="15.5" w="48" h="15" z="10" font-size="0.69em"}
+- **10 random material fields:** $8^{10} \approx \mathbf{10^9}$ configurations solved at once [@rodriguezaldavero2026galerkin]
+- **12 TiB $\to$ 5 MiB** ($2.4\times 10^6\times$ compression, $\chi_{\max} \approx 200$)
+- Exact mean $\mathbb{E}[\mathbf{u}]$ and $\mathrm{Std}[\mathbf{u}]$ — **zero Monte Carlo noise**
+:::
+
+::: overlay {#c21-fig type="image" x="3" y="33" w="94" h="58" z="2"}
 ![](figures/paper_stochastic.png){fit=contain}
 :::
 
-::: footer
+::: overlay {#c21-ref type="markdown" x="5" y="92.5" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
 [9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
 :::
 
