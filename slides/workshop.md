@@ -51,10 +51,6 @@ UCLM Solid Mechanics Group · Online Workshop
 December 18, 2026
 :::
 
-::: notes
-[0:30] Welcome everyone, and thank you to Prof. Rena C. Yu and the UCLM group for the invitation. I'm Juan José Rodríguez-Aldavero from QuARC / IFF-CSIC. Today I'll give a practical introduction to quantum-inspired numerical methods with tensor networks—starting from quantum computing concepts, connecting them to our recent Chebyshev–Galerkin PDE solver developed with Ángel de la Rosa Velasco and Juan José García-Ripoll, and running live Python demos with SeeMPS that you'll be able to reproduce afterwards.
-:::
-
 ---
 
 ## Roadmap {.layout-free}
@@ -99,10 +95,6 @@ Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin in QTT, s
 Solving an elastic plate for all load positions at once with our method, interactive exploration, and dense speedup benchmark.
 :::
 
-::: notes
-[1:00] Today's session is structured into four alternating blocks—two theory blocks and two live coding demos—so concepts are immediately grounded in code. Block 1 introduces quantum states, entanglement, and QTT; Block 2 demonstrates compressed linear algebra and TCI in SeeMPS; Block 3 maps linear elasticity and boundary-value problems onto this framework; and Block 4 solves a parametric mechanics problem all at once.
-:::
-
 ---
 
 # 1.1 · Theory {.layout-free}
@@ -130,10 +122,6 @@ Solving an elastic plate for all load positions at once with our method, interac
 Image: Quantum Spain (`quantumspain-project.es/wp-content/uploads/2025/04/Ordenador-Cuantico_Quantum-Spain_4-scaled.jpg`)
 :::
 
-::: notes
-[0:15] Let's start with Block 1.1: how quantum computing motivates a completely different way to store and manipulate high-dimensional functions and operators on classical hardware.
-:::
-
 ---
 
 ## The curse of dimensionality {.layout-1-1 columns="42 58"}
@@ -155,10 +143,6 @@ Design parameters and material properties ($E, \nu$), load positions, and uncert
 ![](figures/curse_dimensionality.svg){fit=contain}
 :::
 
-::: notes
-[1:30] Every numerical method in mechanics turns functions into vectors and PDEs into linear systems Au = b. In 1D, 2D, or 3D, standard discretizations work well—although even 3D spectral elasticity already produces a 70 TB dense stiffness matrix. The real wall hits the moment we move beyond a single 3D solve: sweeping over design parameters, varying material properties, or quantifying uncertainty adds extra coordinates, and memory explodes exponentially as N^d. To break this wall, we need a representation whose cost does not scale exponentially with dimension—which brings us directly to quantum computing.
-:::
-
 ---
 
 ## The quantum promise: $n$ qubits, $2^n$ amplitudes {.layout-1-1 columns="45 55"}
@@ -170,7 +154,7 @@ An $n$-qubit register holds $2^n$ complex amplitudes:
 |\psi\rangle = \sum_{s_1,\dots,s_n \in \{0,1\}} \psi_{s_1 s_2 \dots s_n}\, |s_1 s_2 \dots s_n\rangle
 \]
 
-- Up to normalization ($\sum |\psi|^2 = 1$), $|\psi\rangle$ encodes an **arbitrary vector** of length $2^n$
+- Up to normalization $\left(\sum |\psi|^2 = 1\right)$, $|\psi\rangle$ encodes an **arbitrary vector** of length $2^n$
 - Every added qubit **doubles** the size: 50 qubits $\approx \mathbf{18\text{ PB}}$
 
 ### Polylogarithmic complexity
@@ -184,10 +168,6 @@ Quantum linear algebra operates on $N = 2^n$ unknowns with $\mathcal{O}(\mathrm{
 
 ::: footer
 Caveat: fault-tolerant quantum hardware is still emerging, and loading/reading classical data is not free.
-:::
-
-::: notes
-[2:00] Why does quantum computing attract so much attention for high-dimensional problems? A classical bit stores 0 or 1, whereas a qubit lives in a superposition alpha|0> + beta|1>. Put n qubits together and the state vector has 2^n complex amplitudes: up to normalization, n qubits can encode an arbitrary vector of length 2^n. Adding just one qubit doubles the capacity—50 qubits already correspond to 18 petabytes. This exponential state space is the foundation of polylogarithmic quantum algorithms. Of course, real quantum hardware is still noisy and I/O is expensive—which raises a natural question: can we capture part of this compression classically today?
 :::
 
 ---
@@ -218,10 +198,6 @@ The singular values $\lambda_\alpha$ quantify the **entanglement** across the cu
 ![](figures/svd_entanglement.svg){fit=contain}
 :::
 
-::: notes
-[2:00] Not all 2^n-amplitude quantum states are equally entangled. First, a quick piece of visual notation we will use throughout the talk: we represent the 2^n amplitudes psi_{s_1...s_n} as a tensor—drawn as a single box with n dangling legs, one per qubit. Grouping the legs into a left half and a right half forms a matrix, and we take its singular-value decomposition, or SVD. The singular values lambda_alpha directly quantify the quantum entanglement across that cut: a single nonzero singular value means zero entanglement; a rapid decay means weak entanglement and a small effective rank; a flat spectrum means strong entanglement across the whole register.
-:::
-
 ---
 
 ## Matrix-Product States & DMRG {.layout-1-1 columns="46 54"}
@@ -248,10 +224,6 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 [1] Verstraete et al., *Adv. Phys.* 57 (2008) · [2] Oseledets, *SIAM J. Sci. Comput.* 33 (2011) · [3] White, *Phys. Rev. Lett.* 69 (1992)
 :::
 
-::: notes
-[2:30] Repeating the SVD across every bond factorizes the exponential tensor into n small cores A_1 through A_n linked by virtual bonds alpha_k of dimension chi—the bond dimension. Memory collapses from 2^n to O(n chi^2). This is not a new trick: DMRG was discovered over 30 years ago to simulate weakly entangled quantum systems, and was later rediscovered in numerical mathematics as Tensor Trains. Crucially, the connection to quantum computing is physical, not just formal: any MPS can be encoded directly as a quantum state via sequential local gates. Classically, it acts as a powerful heuristic whenever entanglement stays low.
-:::
-
 ---
 
 ## Entanglement as a compass: classical vs. quantum {.layout-1-1 columns="44 56"}
@@ -260,7 +232,8 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 ### Bounded $\chi$ → Classical QTT wins
 
 - Tensor networks already scale **logarithmically** with $N = 2^n$
-- Exponential memory savings on ordinary laptops/CPUs
+- Exponential memory savings on ordinary computers\
+(laptops/workstations/HPC)
 - **Baseline:** any quantum-advantage claim must beat classical QTT
 
 ### Exponential $\chi$ → Quantum regime?
@@ -272,10 +245,6 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 
 ::: right
 ![](figures/entanglement_compass.svg){fit=contain}
-:::
-
-::: notes
-[1:30] Bond dimension chi acts like a compass. If chi stays bounded as we refine the problem, classical tensor networks already give us polylogarithmic scaling—there is no need for a quantum computer, and any claim of quantum advantage must beat this baseline. Only when entanglement grows exponentially does classical compression break down, marking the regime where real quantum hardware might help—provided state preparation and readout do not erase the speedup.
 :::
 
 ---
@@ -304,10 +273,6 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
 [4] Khoromskij, *Constr. Approx.* 34 (2011) · [5] García-Ripoll, *Quantum* 5, 431 (2021)
 :::
 
-::: notes
-[2:00] Now we connect back to numerical analysis and engineering. Sample a function f(x) on 2^n grid points and write the index j in binary. Each bit s_k plays the role of a qubit: s_1 resolves the coarsest scale—left versus right half of the domain—while s_n resolves the finest detail. The function values f(x_j) literally become the amplitudes of an n-qubit quantum state. In multiple dimensions we simply stack registers for x, y, z, or extra parameters. This is the Quantics Tensor Train, or QTT, representation.
-:::
-
 ---
 
 ## Smoothness = low entanglement {.layout-1-1 columns="45 55"}
@@ -328,10 +293,6 @@ Smooth fields have weak correlations between distant length scales:
 
 ::: right
 ![](figures/smooth_vs_noise.svg){fit=contain}
-:::
-
-::: notes
-[2:00] Why does this work so well in physics and engineering? Because smooth functions barely entangle coarse and fine scales. The exponential e^{ax} factorizes into a rank-1 product state; any degree-p polynomial has bond dimension at most p+1; smooth Gaussians or sines stay at tiny chi and tiny von Neumann entropy, whereas random noise hits the maximum rank. In 1D, compression of smooth functions is rigorous; in higher dimensions, we observe empirically that smooth multivariate fields keep low von Neumann entropy, allowing grids of 2^40 points to fit in kilobytes.
 :::
 
 ---
@@ -362,10 +323,6 @@ MPS + MPO form a **compressed linear-algebra framework** [@garcia2026]: SVD trun
 
 ::: footer
 [6] García-Molina et al., *SeeMPS*, arXiv:2601.16734 (2026) · Diagrams: Rodríguez-Aldavero et al., arXiv:2611.06552 (2026)
-:::
-
-::: notes
-[2:00] Storing a function as an MPS is only useful if we can compute with it without ever decompressing. Linear operators become Matrix-Product Operators—MPOs—shown in panel (b) with input legs s_k and output legs t_k. Sums, elementwise products, matrix-vector contractions, and Kronecker products all act directly on the cores. Because bond dimensions grow after each operation, we apply SVD truncation with a chosen tolerance epsilon. Think of it as finite-precision linear algebra: lower accuracy needs a smaller bond dimension and runs much faster, while pushing precision all the way down eventually approaches dense-vector cost.
 :::
 
 ---
@@ -411,8 +368,4 @@ print(psi.max_bond_dimension(), "->",
 
 ::: footer
 [3] White, *PRL* 69 (1992) · [6] García-Molina et al., arXiv:2601.16734 (2026) · [7] Oseledets & Tyrtyshnikov, *LAA* 432 (2010) · [8] Dolgov & Savostyanov, *SISC* 36 (2014)
-:::
-
-::: notes
-[2:00] Two algorithms complete our compressed toolbox. First, to load general functions on huge grids without ever building a 2^n array, we use Tensor Cross Interpolation, which samples the function adaptively at O(n chi^2) points. Second, to solve symmetric positive-definite linear systems A x = b, minimizing the quadratic energy is mathematically identical to finding the ground state of a quantum Hamiltonian—solved by DMRG or AMEn sweeps, one core at a time. Everything we just discussed—from compressed MPS/MPO arithmetic to TCI and solvers—is implemented in our open-source Python library SeeMPS, which we are about to use live in Demo 1.
 :::
