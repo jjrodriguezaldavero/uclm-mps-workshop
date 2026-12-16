@@ -501,34 +501,36 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 ## From weak form to MPS/MPO: high-level pipeline
 :::
 
-::: overlay {#pipe-img type="image" x="4" y="16" w="92" h="36" z="2"}
+::: overlay {#pipe-img type="image" x="4" y="16" w="92" h="37" z="2"}
 ![](figures/pipeline.svg){fit=contain}
 :::
 
-::: overlay {#pipe-eqL type="markdown" x="5" y="54" w="44" h="36" z="10" font-size="0.62em"}
-### Discretized Galerkin operator [@rodriguezaldavero2026galerkin]
-
-\[
-A_{\mu\nu} = D_\alpha^{\top} G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}], \quad b_\mu = G\,\hat{f}_\mu
-\]
-
-with $G[a] = G\,Q(\hat{a})$ built from compact 1D MPOs ($\otimes$ across axes):
-
-- $D_\alpha$: Chebyshev differentiation along coordinate $\alpha$
-- $Q(\hat{a})$: multiplication by spectral field $\hat{a}$ (Toeplitz + Hankel)
-- $G$: exact Chebyshev integration (Gram matrix)
+::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="56.5" w="44" h="29" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
-::: overlay {#pipe-eqR type="markdown" x="51.5" y="54" w="44" h="36" z="10" font-size="0.62em"}
-### Boundary conditions & SPD system
+::: overlay {#pipe-eqacc type="shape" shape="rectangle" x="5" y="56.5" w="0.8" h="29" z="2" fill="#2B5B84" stroke="none"}
+:::
 
-\[
-A^{\mathrm{hom}} = Z^{\top}\!\big(A + \mathsf{T}_r^{\top} G_r[S]\,\mathsf{T}_r\big) Z + \Pi, \quad b^{\mathrm{hom}} = Z^{\top}(b - A\hat{u}^{\mathrm{lift}})
-\]
+::: overlay {#pipe-eqH type="markdown" x="7.5" y="58" w="40" h="7" z="10" font-size="0.72em" color="#2B5B84"}
+### Discretized Galerkin system [@rodriguezaldavero2026galerkin]
+:::
 
-- $\mathsf{T}_r$: boundary trace operator (enforces Robin / Neumann weakly)
-- $Z$: Chebyshev basis recombination ($\phi_k(\pm 1)=0$ for Dirichlet BCs)
-- $\hat{u}^{\mathrm{lift}}$: inhomogeneous Dirichlet lifting · $\Pi$: null-space projector (keeps $A^{\mathrm{hom}}$ SPD)
+::: overlay {#pipe-eqL type="markdown" x="7.5" y="66.5" w="40" h="17" z="10" font-size="0.88em"}
+$$
+\begin{aligned}
+A_{\mu\nu} &= D_\alpha^{\top}\, G[\mathbb{C}_{\mu\alpha\nu\beta}]\, D_\beta + G[R_{\mu\nu}] \\[6pt]
+b_\mu &= G\,\hat{f}_\mu, \qquad G[a] = G\,Q(\hat{a})
+\end{aligned}
+$$
+:::
+
+::: overlay {#pipe-eqR type="markdown" x="52" y="57.5" w="43" h="30" z="10" font-size="0.74em"}
+### Building blocks (compact 1D MPOs)
+
+- $D_\alpha$: Chebyshev differentiation along coordinate $\alpha$
+- $Q(\hat{a})$: multiplication by spectral coefficient $\hat{a}$
+- $G$: exact Chebyshev integration (Gram matrix)
+- Combined across dimensions via Kronecker products ($\otimes$)—no dense matrix is ever assembled
 :::
 
 ::: overlay {#pipe-ref type="markdown" x="5" y="92" w="90" h="6" z="10" font-size="0.54em" color="#64748B"}
@@ -572,25 +574,46 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 
 ---
 
-## Results: 17 million 3D designs & 10D uncertainty {.layout-1-1 columns="36 64"}
+## Results: 17 million 3D cantilever designs {.layout-2-1 columns="36 64" rows="38 62"}
 
-::: left {font-size="0.66em"}
-### 6-parameter 3D cantilever [@rodriguezaldavero2026galerkin]
+::: top-left
+![](figures/cantilever_diagram.svg){fit=contain}
+:::
 
-- Parameters: $L, H, W, E, \nu_{\mathrm{P}}, K$\
+::: bottom-left {font-size="0.68em"}
+### 6-parameter 3D elasticity [@rodriguezaldavero2026galerkin]
+
+- **6 design parameters:** $L, H, W, E, \nu_{\mathrm{P}}, K$\
   ($16^6 \approx \mathbf{1.7\times 10^7}$ 3D designs)
 - **One 92 s solve** vs. ~290 days solved one by one
 - **384 GiB $\to$ 6 MiB** compressed MPS
-
-### 10D stochastic elasticity
-
-- 10 random material fields\
-  ($8^{10} \approx 10^9$ configurations)
-- **12 TiB $\to$ 5 MiB** ($2.4\times 10^6\times$ compression) with spectral error decay
+- Instant design maps & tip-deflection contours $\delta(\boldsymbol{\xi})$
 :::
 
 ::: right
 ![](figures/paper_cantilever_design.png){fit=contain}
+:::
+
+::: footer
+[9] Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, arXiv:2611.06552 (2026)
+:::
+
+---
+
+## Results: 10D stochastic elasticity (UQ) {.layout-1-1 columns="35 65"}
+
+::: left {font-size="0.68em"}
+### 10 random material fields [@rodriguezaldavero2026galerkin]
+
+- 3D elastic cube with spatially varying stiffness parameterized by **$M = 10$ random variables**
+- **$8^{10} \approx 10^9$** stochastic configurations solved simultaneously
+- **12 TiB $\to$ 5 MiB** (**$2.4\times 10^6\times$** memory compression)
+- Direct computation of mean $\mathbb{E}[\mathbf{u}]$ and standard deviation $\mathrm{Std}[\mathbf{u}]$ with **no Monte Carlo noise**
+- Spectral convergence in $N_\xi$ with bounded bond dimension $\chi_{\max} \approx 200$
+:::
+
+::: right
+![](figures/paper_stochastic.png){fit=contain}
 :::
 
 ::: footer
