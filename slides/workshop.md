@@ -414,19 +414,19 @@ Scan to follow along live in `notebooks/1_seemps_basics.ipynb`
 **BLOCK 2.1 · THEORY**
 :::
 
-::: overlay {#div21-title type="markdown" x="8.5" y="31" w="43" h="28" z="10" font-size="0.62em"}
+::: overlay {#div21-title type="markdown" x="8.5" y="31" w="46" h="28" z="10" font-size="0.62em"}
 # MPS Chebyshev–Galerkin Method for Linear Elasticity
 :::
 
-::: overlay {#div21-sub type="markdown" x="8.5" y="61" w="42" h="16" z="10" font-size="0.90em" color="#475569"}
+::: overlay {#div21-sub type="markdown" x="8.5" y="61" w="45" h="16" z="10" font-size="0.90em" color="#475569"}
 *Spectral MPS method to evaluate millions of differential equations in a single solve & the bridge to quantum algorithms*
 :::
 
-::: overlay {#div21-img type="image" x="53" y="22" w="43" h="54" z="2"}
-![](figures/cantilever_diagram.svg){fit=contain}
+::: overlay {#div21-img type="image" x="58" y="0" w="42" h="100" z="1"}
+![](figures/chebyshev.png){fit=cover focus="50 50"}
 :::
 
-::: overlay {#div21-ref type="markdown" x="5" y="91" w="85" h="6" z="10" font-size="0.54em" color="#64748B"}
+::: overlay {#div21-ref type="markdown" x="5" y="91" w="51" h="6" z="10" font-size="0.54em" color="#64748B"}
 Based on Rodríguez-Aldavero, de la Rosa Velasco & García-Ripoll, *arXiv:2611.06552* (2026)
 :::
 
@@ -641,7 +641,7 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 ## Strengths, limitations and quantum computing
 :::
 
-::: overlay {#s22-left type="markdown" x="5" y="16" w="42" h="46" z="10" font-size="0.9em"}
+::: overlay {#s22-left type="markdown" x="5" y="16" w="42" h="46" z="10" font-size="0.86em"}
 ### Strengths & limitations
 
 - **Best suited for:** smooth fields, compressible and coercive SPD operators
@@ -649,14 +649,14 @@ Promote design variables, material properties $(E, \nu_{\mathrm{P}})$, load posi
 - MPS complements—does not replace—standard computational mechanics toolchains
 :::
 
-::: overlay {#s22-right type="markdown" x="50" y="16" w="45" h="46" z="10" font-size="0.9em"}
+::: overlay {#s22-right type="markdown" x="50" y="16" w="45" h="46" z="10" font-size="0.86em"}
 ### Starting point for quantum algorithms
 
-The MPS formulation is a starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:
+The MPS formulation is a starting point toward **quantum spectral PDE solvers** [@harrow2009; @gilyen2019]:d
 
-- Built on standard quantum primitives: **block encodings**, **quantum linear-system algorithms (QLSAs)** / **QSVT**, and **observable readout**
-- **MPS as a data-loading gateway:** classical MPS states compile into shallow circuits to load input fields onto a quantum register
-- Bond dimension $\chi$ separates classically tractable regimes from potential quantum advantage
+- Built on standard quantum primitives: **block encodings** and **quantum linear-system algorithms (QLSAs/QSVT)**
+- **MPS as a data-loading procedure:** load classical data by compiling MPS states into quantum circuits
+- Bond dimension $\chi$ separates classical from quantum advantage
 :::
 
 ::: overlay {#s22-img type="image" x="6" y="64.5" w="88" h="25" z="2"}
@@ -727,7 +727,8 @@ Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
 
 Many thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the kind invitation.
 
-This work received funding from the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`).
+This work received funding from the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`), CSIC Interdisciplinary Thematic
+Platform on Quantum Technologies (PTI-QTEP+) and the State Research Agency through Project No. PDC2022-133486-I00
 :::
 
 ::: overlay {#q-qec type="image" x="6" y="69" w="28" h="14" z="10"}
