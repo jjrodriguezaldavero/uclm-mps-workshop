@@ -99,10 +99,6 @@ Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin in QTT, s
 Solving an elastic plate for all load positions at once with our method, interactive exploration, and dense speedup benchmark.
 :::
 
-::: footer
-Four alternating blocks: Theory → Practice → Theory → Practice
-:::
-
 ::: notes
 [1:00] Today's session is structured into four alternating blocks—two theory blocks and two live coding demos—so concepts are immediately grounded in code. Block 1 introduces quantum states, entanglement, and QTT; Block 2 demonstrates compressed linear algebra and TCI in SeeMPS; Block 3 maps linear elasticity and boundary-value problems onto this framework; and Block 4 solves a parametric mechanics problem all at once.
 :::
@@ -157,10 +153,6 @@ Design parameters and material properties ($E, \nu$), load positions, and uncert
 
 ::: right
 ![](figures/curse_dimensionality.svg){fit=contain}
-:::
-
-::: footer
-To go beyond 3D, we need a representation whose cost does not scale as Nᵈ.
 :::
 
 ::: notes
@@ -249,10 +241,6 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 ![](figures/mps_qtt_diagram.svg){fit=contain}
 :::
 
-::: footer
-Matrix-Product State (quantum physics) = Tensor Train (applied mathematics).
-:::
-
 ::: notes
 [2:30] Repeating the SVD across every bond factorizes the exponential tensor into n small cores A_1 through A_n linked by virtual bonds alpha_k of dimension chi—the bond dimension. Memory collapses from 2^n to O(n chi^2). This is not a new trick: DMRG was discovered over 30 years ago to simulate weakly entangled quantum systems, and was later rediscovered in numerical mathematics as Tensor Trains. Crucially, the connection to quantum computing is physical, not just formal: any MPS can be encoded directly as a quantum state via sequential local gates. Classically, it acts as a powerful heuristic whenever entanglement stays low.
 :::
@@ -277,10 +265,6 @@ Matrix-Product State (quantum physics) = Tensor Train (applied mathematics).
 
 ::: right
 ![](figures/entanglement_compass.svg){fit=contain}
-:::
-
-::: footer
-Bond dimension χ acts as a practical diagnostic separating classical simulability from potential quantum advantage.
 :::
 
 ::: notes
@@ -309,10 +293,6 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
 ![](figures/quantics_dyadic.svg){fit=contain}
 :::
 
-::: footer
-Quantics Tensor Train (QTT): dyadic decomposition maps discretized functions directly to n-qubit quantum amplitudes.
-:::
-
 ::: notes
 [2:00] Now we connect back to numerical analysis and engineering. Sample a function f(x) on 2^n grid points and write the index j in binary. Each bit s_k plays the role of a qubit: s_1 resolves the coarsest scale—left versus right half of the domain—while s_n resolves the finest detail. The function values f(x_j) literally become the amplitudes of an n-qubit quantum state. In multiple dimensions we simply stack registers for x, y, z, or extra parameters. This is the Quantics Tensor Train, or QTT, representation.
 :::
@@ -337,10 +317,6 @@ Smooth fields have weak correlations between distant length scales:
 
 ::: right
 ![](figures/smooth_vs_noise.svg){fit=contain}
-:::
-
-::: footer
-Low entanglement entropy in smooth multivariate functions is what unlocks exponential compression in high dimensions.
 :::
 
 ::: notes
@@ -371,10 +347,6 @@ MPS + MPO form a **compressed linear-algebra framework** [@garcia2026]: SVD trun
 
 ::: right
 ![](figures/qtt_operations.svg){fit=contain}
-:::
-
-::: footer
-Preprint diagrams (arXiv:2611.06552): (a) QTT/MPS, (b) MPO, (c) Kronecker product, (d) MPO–MPS product, (e) inner product.
 :::
 
 ::: notes
@@ -420,10 +392,6 @@ print(psi.max_bond_dimension(), "->",
 
 ::: bottom-right
 ![](figures/dmrg_sweep.svg){fit=contain}
-:::
-
-::: footer
-SeeMPS: github.com/juanjosegarciaripoll/seemps2 · arXiv:2601.16734
 :::
 
 ::: notes
