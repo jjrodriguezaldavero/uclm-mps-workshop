@@ -376,35 +376,37 @@ print(psi.max_bond_dimension(), "->",
 
 # 1.2 · Practice {.layout-free}
 
-::: overlay {#div12-acc type="shape" shape="rectangle" x="5" y="23" w="0.9" h="50" z="2" fill="#0F766E" stroke="none"}
+::: overlay {#div12-acc type="shape" shape="rectangle" x="5" y="13" w="0.9" h="74" z="2" fill="#0F766E" stroke="none"}
 :::
 
-::: overlay {#div12-tag type="markdown" x="8.5" y="22" w="40" h="8" z="10" font-size="0.95em" color="#0F766E"}
+::: overlay {#div12-tag type="markdown" x="8.5" y="12" w="48" h="7" z="10" font-size="0.92em" color="#0F766E"}
 **BLOCK 1.2 · PRACTICE**
 :::
 
-::: overlay {#div12-title type="markdown" x="8.5" y="31" w="42" h="28" z="10" font-size="0.68em"}
+::: overlay {#div12-title type="markdown" x="8.5" y="19.5" w="48" h="20" z="10" font-size="0.64em"}
 # Hands-on Live Demo with SeeMPS
 :::
 
-::: overlay {#div12-sub type="markdown" x="8.5" y="61" w="41" h="14" z="10" font-size="0.90em" color="#475569"}
+::: overlay {#div12-sub type="markdown" x="8.5" y="38.5" w="48" h="7" z="10" font-size="0.82em" color="#475569"}
 *Notebook:* `notebooks/1_seemps_basics.ipynb`
 :::
 
-::: overlay {#div12-box type="shape" shape="rectangle" x="54" y="18" w="41" h="64" z="1" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" rx="14"}
+::: overlay {#div12-list type="markdown" x="8.5" y="47.5" w="48" h="40" z="10" font-size="0.72em"}
+1. **Exact product state ($\chi = 1$):** encode $e^{ax}$ on $2^{40} \approx 10^{12}$ points with 80 numbers.
+2. **Finite-precision MPS / MPO algebra:** load via SVD, vary tolerance $\varepsilon$ ($\chi$ vs. error), and apply an MPO directly.
+3. **Scaling up with TCI:** load 1D ($2^{40}$) and 2D ($2^{20}\times 2^{20}$) fields from adaptive samples.
 :::
 
-::: overlay {#div12-list type="markdown" x="57" y="23" w="35" h="55" z="10" font-size="0.80em"}
-### What we will run live
+::: overlay {#div12-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
+:::
 
-1. **Exact product state ($\chi = 1$)**\
-   Encode $e^{ax}$ on $2^{40} \approx 10^{12}$ grid points using just 80 numbers.
+::: overlay {#div12-qrtxt type="markdown" x="65" y="39" w="26" h="14" z="10" font-size="0.82em" color="#64748B" align="center"}
+**QR PLACEHOLDER**  
+*Workshop Repo & Colab*
+:::
 
-2. **Finite-precision MPS / MPO algebra**\
-   Load functions via SVD, vary tolerance $\varepsilon$ ($\chi$ vs. error), and apply an MPO without decompressing.
-
-3. **Scaling up with TCI**\
-   Bypass the memory wall by learning 1D ($2^{40}$) and 2D ($2^{20}\times 2^{20}$) fields from adaptive samples.
+::: overlay {#div12-qrcap type="markdown" x="61" y="74" w="34" h="10" z="10" font-size="0.68em" color="#475569" align="center"}
+Scan to follow along live in `notebooks/1_seemps_basics.ipynb`
 :::
 
 ---
@@ -662,4 +664,93 @@ The same Chebyshev–Galerkin factorization maps cleanly to **quantum linear-sys
 
 ::: footer
 [10] Harrow, Hassidim & Lloyd, *PRL* 103 (2009) · [11] Gilyén et al., *STOC* (2019)
+:::
+
+---
+
+# 2.2 · Practice {.layout-free}
+
+::: overlay {#div22-acc type="shape" shape="rectangle" x="5" y="13" w="0.9" h="74" z="2" fill="#0F766E" stroke="none"}
+:::
+
+::: overlay {#div22-tag type="markdown" x="8.5" y="12" w="48" h="7" z="10" font-size="0.92em" color="#0F766E"}
+**BLOCK 2.2 · PRACTICE**
+:::
+
+::: overlay {#div22-title type="markdown" x="8.5" y="19.5" w="48" h="20" z="10" font-size="0.62em"}
+# Parametric Linear Elasticity Live Demo
+:::
+
+::: overlay {#div22-sub type="markdown" x="8.5" y="38.5" w="48" h="7" z="10" font-size="0.82em" color="#475569"}
+*Notebook:* `notebooks/2_parametric_mechanics.ipynb`
+:::
+
+::: overlay {#div22-list type="markdown" x="8.5" y="47.5" w="48" h="40" z="10" font-size="0.72em"}
+1. **Circular elastic plate:** solve a localized load across **thousands of load positions $(x_0, y_0)$ all at once** in MPS form.
+2. **Interactive exploration:** sweep load position smoothly with a live slider from a single compressed solution.
+3. **Speedup benchmark:** compare our all-at-once MPS solve against solving configurations one by one.
+:::
+
+::: overlay {#div22-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
+:::
+
+::: overlay {#div22-qrtxt type="markdown" x="65" y="39" w="26" h="14" z="10" font-size="0.82em" color="#64748B" align="center"}
+**QR PLACEHOLDER**  
+*Workshop Repo & Colab*
+:::
+
+::: overlay {#div22-qrcap type="markdown" x="61" y="74" w="34" h="10" z="10" font-size="0.68em" color="#475569" align="center"}
+Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
+:::
+
+---
+
+# Questions? {.layout-free}
+
+::: overlay {#q-bg type="image" x="0" y="0" w="100" h="100" z="-1" locked="true"}
+![](figures/title_bg.png){fit=cover}
+:::
+
+::: overlay {#q-quarc type="image" x="7" y="4" w="31" h="10" z="10"}
+![](figures/logo_quarc.svg){fit=contain}
+:::
+
+::: overlay {#q-urjc type="image" x="42" y="4.5" w="15" h="8.5" z="10"}
+![](figures/logo_urjc.png){fit=contain}
+:::
+
+::: overlay {#q-uclm type="image" x="62" y="4.5" w="15" h="8.5" z="10"}
+![](figures/logo_uclm.png){fit=contain}
+:::
+
+::: overlay {#q-title type="markdown" x="6" y="25" w="50" h="16" z="10" font-size="1.15em"}
+# Questions?
+:::
+
+::: overlay {#q-sub type="markdown" x="6" y="41" w="48" h="16" z="10" font-size="0.92em" color="#334155"}
+Thank you for attending!  
+**Juan José Rodríguez-Aldavero** · `jj.aldavero@csic.es`
+:::
+
+::: overlay {#q-card type="shape" shape="rectangle" x="6" y="60" w="52" h="21.5" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="12"}
+:::
+
+::: overlay {#q-acc type="shape" shape="rectangle" x="6" y="60" w="0.8" h="21.5" z="2" fill="#2B5B84" stroke="none"}
+:::
+
+::: overlay {#q-links type="markdown" x="8.5" y="61.5" w="48" h="19" z="10" font-size="0.68em"}
+### Resources & code
+
+- **Preprint:** `arxiv.org/abs/2611.06552` *(Chebyshev–Galerkin MPS)*
+- **SeeMPS library:** `github.com/juanjosegarciaripoll/seemps2` (`arXiv:2601.16734`)
+- **Galerkin solver:** `github.com/jjrodriguezaldavero/seemps-galerkin`
+- **Workshop slides & notebooks:** *link / QR on the right*
+:::
+
+::: overlay {#q-qrbox type="shape" shape="rectangle" x="65" y="24" w="28" h="49.8" z="1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" rx="14"}
+:::
+
+::: overlay {#q-qrtxt type="markdown" x="67" y="43" w="24" h="14" z="10" font-size="0.80em" color="#64748B" align="center"}
+**QR PLACEHOLDER**  
+*Slides & Notebooks*
 :::
