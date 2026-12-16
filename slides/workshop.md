@@ -96,7 +96,7 @@ Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin in QTT, s
 :::
 ::: overlay {#bar4-txt type="markdown" x="8.5" y="76" w="84" h="11.5" z="10" font-size="0.93em"}
 **2.2 · Practice — Parametric Linear Elasticity Live Demo** *(`2_parametric_mechanics.ipynb`)*  
-Solving a parametric elasticity problem all at once with our method, interactive exploration, and dense speedup benchmark.
+Solving a circular elastic plate for all load positions at once with our method, interactive exploration, and dense speedup benchmark.
 :::
 
 ::: footer
@@ -105,4 +105,47 @@ Four alternating blocks: Theory → Practice → Theory → Practice
 
 ::: notes
 [1:00] Today's session is structured into four alternating blocks—two theory blocks and two live coding demos—so concepts are immediately grounded in code. Block 1 introduces quantum states, entanglement, and QTT; Block 2 demonstrates compressed linear algebra and TCI in SeeMPS; Block 3 maps linear elasticity and boundary-value problems onto this framework; and Block 4 solves a parametric mechanics problem all at once.
+:::
+
+---
+
+# 1.1 · Theory {.layout-0}
+
+## Quantum Computing & Quantum-Inspired Compression
+
+::: notes
+[0:15] Let's start with Block 1.1: how quantum computing motivates a new way to compress high-dimensional functions and operators on classical hardware.
+:::
+
+---
+
+## The curse of dimensionality {.layout-1-1 columns="48 52"}
+
+::: left {font-size="0.98em"}
+With $N = 1000$ points per dimension:
+
+| $d$ | Unknowns $N^d$ | Memory (one vector) |
+|---|---|---|
+| 1 | $10^3$ | 8 KB |
+| 2 | $10^6$ | 8 MB |
+| 3 | $10^9$ | 8 GB |
+| 6 | $10^{18}$ | 8 EB |
+:::
+
+::: right {font-size="0.98em"}
+### Dimensions are not only space
+
+Design parameters, material variability, and uncertain inputs add coordinates too. {fragment=0}
+
+### In computational mechanics
+
+3D linear elasticity with 100 spectral modes: $3 \cdot 10^6$ unknowns and a dense operator with $\sim 10^{13}$ entries ($\approx 70\text{ TB}$). {fragment=1}
+:::
+
+::: footer
+Memory—not the linear solver—is the wall in high dimensions.
+:::
+
+::: notes
+[1:30] Almost every numerical method turns functions into vectors and differential operators into matrices. The number of unknowns grows exponentially with dimension: 3D already reaches gigabytes, and adding just three design or uncertainty parameters pushes a single vector to exabytes. This is the curse of dimensionality, and it is the reason people look toward quantum computing.
 :::
