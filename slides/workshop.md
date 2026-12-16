@@ -65,7 +65,7 @@ December 18, 2026
 :::
 ::: overlay {#bar1-txt type="markdown" x="8.5" y="20.5" w="84" h="11.5" z="10" font-size="0.93em"}
 **1.1 · Theory — Quantum Computing & Quantum-Inspired Compression**  
-Why high dimensions hit a memory wall, how quantum states encode exponentially large vectors, and how tensor networks (QTT/MPO) compress them classically and efficiently.
+Why high dimensions hit a memory wall, how quantum states encode exponentially large vectors, and how tensor networks (MPS/MPO) compress them classically and efficiently.
 :::
 
 ::: overlay {#bar2-bg type="shape" shape="rectangle" x="5" y="36.5" w="90" h="16" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1"}
@@ -74,7 +74,7 @@ Why high dimensions hit a memory wall, how quantum states encode exponentially l
 :::
 ::: overlay {#bar2-txt type="markdown" x="8.5" y="39" w="84" h="11.5" z="10" font-size="0.93em"}
 **1.2 · Practice — Hands-on with SeeMPS** *(`1_seemps_basics.ipynb`)*  
-Introduction to our Python library: SVD compression, finite-precision compressed QTT/MPO algebra, and loading arbitrary multivariate functions using TCI.
+Introduction to our Python library: SVD compression, finite-precision compressed MPS/MPO algebra, and loading arbitrary multivariate functions using TCI.
 :::
 
 ::: overlay {#bar3-bg type="shape" shape="rectangle" x="5" y="55" w="90" h="16" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1"}
@@ -83,7 +83,7 @@ Introduction to our Python library: SVD compression, finite-precision compressed
 :::
 ::: overlay {#bar3-txt type="markdown" x="8.5" y="57.5" w="84" h="11.5" z="10" font-size="0.93em"}
 **2.1 · Theory — Spectral Linear Elasticity & All-at-Once Solves** *(`arXiv:2611.06552`)*  
-Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin in QTT, solving millions of designs at once with tensor network solvers (DMRG / AMEn), and benchmarks.
+Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin as an MPS/MPO system, solving millions of designs at once with tensor network solvers (DMRG / AMEn), and benchmarks.
 :::
 
 ::: overlay {#bar4-bg type="shape" shape="rectangle" x="5" y="73.5" w="90" h="16" z="1" fill="#ECF8F6" stroke="#B2DDD7" stroke-width="1"}
@@ -229,7 +229,7 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 ## Entanglement as a compass: classical vs. quantum {.layout-1-1 columns="44 56"}
 
 ::: left {font-size="0.67em"}
-### Bounded $\chi$ → Classical QTT wins
+### Bounded $\chi$ → Classical MPS wins
 
 - Tensor networks already scale **logarithmically** with $N = 2^n$
 - Exponential memory savings on ordinary computers (laptops/workstations/HPC)
@@ -248,7 +248,7 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 
 ---
 
-## Functions as quantum states: Quantics (QTT) {.layout-1-1 columns="45 55"}
+## Functions as quantum states {.layout-1-1 columns="45 55"}
 
 ::: left {font-size="0.68em"}
 Sample $f(x)$ on $N = 2^n$ grid points and write the index $j$ in **binary** [@khoromskij2011b]:
@@ -261,7 +261,7 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
   - $s_1$: coarsest split (left vs. right half)
   - $s_n$: finest grid spacing
 - Multiple variables $f(x, y, \dots)$ simply concatenate qubit registers
-- Discretized fields (displacement, stress, temperature) become **MPS/QTT states**—the same SVD compression applies directly [@garcia2021]
+- Fields (displacement, stress, temperature) become **MPS states** with the same compression properties [@garcia2021]
 :::
 
 ::: right
@@ -285,7 +285,7 @@ Smooth fields have weak correlations between distant length scales:
 
 ### Rigorous in 1D, empirical in high $d$
 
-- **1D:** bounded QTT rank for smooth functions is **rigorously proven**
+- **1D:** bounded MPS rank for smooth functions is **rigorously proven**
 - **High $d$:** smooth fields **empirically** keep low von Neumann entropy $S_{\mathrm{vN}}$ and small $\chi$
 - $2^{40} \approx 10^{12}$ grid points of a smooth field fit in **a few KB**
 :::
