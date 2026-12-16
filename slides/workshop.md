@@ -202,7 +202,7 @@ Caveat: fault-tolerant quantum hardware is still emerging, and loading/reading c
 
 ## Quantum entanglement & SVD {.layout-1-1 columns="47 53"}
 
-::: left {font-size="0.63em"}
+::: left {font-size="0.64em"}
 ### Tensor notation & bipartition
 
 Draw the $2^n$ amplitudes $\psi_{s_1\dots s_n}$ as an **$n$-leg tensor** (one leg per qubit $s_k \in \{0,1\}$). Grouping legs into $L=(s_1\dots s_k)$ and $R=(s_{k+1}\dots s_n)$ forms a matrix whose **singular-value decomposition (SVD)** is:
@@ -215,21 +215,17 @@ Draw the $2^n$ amplitudes $\psi_{s_1\dots s_n}$ as an **$n$-leg tensor** (one le
 
 The singular values $\lambda_\alpha$ quantify the **entanglement** across the cut:
 
-- **Unentangled:** single nonzero $\lambda_1$ ($\chi_k = 1$)
-- **Weakly entangled:** fast decay $\implies$ small rank $\chi_k$ (**compressible**)
-- **Strongly entangled:** flat spectrum, $\chi_k \sim 2^{n/2}$ (**incompressible**)
+- **Unentangled (product state):** a single nonzero $\lambda_1$ ($\chi_k = 1$)
+- **Weakly entangled:** $\lambda_\alpha$ decays rapidly (small effective rank $\chi_k$)
+- **Strongly entangled:** flat spectrum, $\chi_k \sim 2^{n/2}$
 :::
 
 ::: right
 ![](figures/svd_entanglement.svg){fit=contain}
 :::
 
-::: footer
-Physicists call it weak entanglement; numerical analysts call it low rank—it is the same structure.
-:::
-
 ::: notes
-[2:00] Not all 2^n-amplitude quantum states are equally hard. First, a quick piece of visual notation we will use throughout the talk: we represent the 2^n amplitudes psi_{s_1...s_n} as a tensor—drawn as a single box with n dangling legs, one per qubit. If we group the legs into a left half and a right half, we get a matrix, and we can take its singular-value decomposition, or SVD. Crucially, the singular values lambda_alpha directly quantify the quantum entanglement across that cut: a single nonzero singular value means zero entanglement; a fast decay means weak entanglement and high compressibility; a flat spectrum like white noise means strong entanglement and no compression.
+[2:00] Not all 2^n-amplitude quantum states are equally entangled. First, a quick piece of visual notation we will use throughout the talk: we represent the 2^n amplitudes psi_{s_1...s_n} as a tensor—drawn as a single box with n dangling legs, one per qubit. Grouping the legs into a left half and a right half forms a matrix, and we take its singular-value decomposition, or SVD. The singular values lambda_alpha directly quantify the quantum entanglement across that cut: a single nonzero singular value means zero entanglement; a rapid decay means weak entanglement and a small effective rank; a flat spectrum means strong entanglement across the whole register.
 :::
 
 ---
