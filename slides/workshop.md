@@ -18,24 +18,26 @@ defaults:
 ![](figures/title_bg.png){fit=cover}
 :::
 
-::: overlay {#logo-quarc type="image" x="21" y="4" w="16" h="9" z="10"}
+::: overlay {#logo-quarc type="image" x="7" y="3.5" w="33" h="10.5" z="10"}
 ![](figures/logo_quarc.svg){fit=contain}
 :::
 
-::: overlay {#logo-urjc type="image" x="42" y="4" w="16" h="9" z="10"}
+::: overlay {#logo-urjc type="image" x="43" y="4" w="16" h="9" z="10"}
 ![](figures/logo_urjc.png){fit=contain}
 :::
 
-::: overlay {#logo-uclm type="image" x="63" y="4" w="16" h="9" z="10"}
+::: overlay {#logo-uclm type="image" x="64" y="4" w="16" h="9" z="10"}
 ![](figures/logo_uclm.png){fit=contain}
 :::
 
-::: overlay {#title-box type="markdown" x="5" y="20" w="85" h="20" z="10" font-size="0.82em"}
-# Quantum-Inspired Numerical Methods for Computational Mechanics
+::: overlay {#title-box type="markdown" x="5" y="20" w="85" h="20" z="10" font-size="0.80em"}
+# Quantum-Inspired Numerical Methods
+# for Computational Mechanics
 :::
 
-::: overlay {#subtitle-box type="markdown" x="5" y="36" w="85" h="8" z="10" font-size="1.05em"}
-*From Quantum States to Linear Elasticity PDEs with Tensor Networks*
+::: overlay {#subtitle-box type="markdown" x="5" y="36" w="85" h="12" z="10" font-size="1.05em"}
+*From Quantum States to Linear Elasticity PDEs with Tensor Networks*  
+*with numerical examples using SeeMPS*
 :::
 
 ::: overlay {#meta-box type="markdown" x="5" y="64" w="44" h="30" z="10" font-size="0.92em"}
