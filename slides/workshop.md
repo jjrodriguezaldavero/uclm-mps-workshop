@@ -232,13 +232,12 @@ Repeating the SVD at every cut yields a chain of $n$ small tensors—a **Matrix-
 ### Bounded $\chi$ → Classical QTT wins
 
 - Tensor networks already scale **logarithmically** with $N = 2^n$
-- Exponential memory savings on ordinary computers\
-(laptops/workstations/HPC)
-- **Baseline:** any quantum-advantage claim must beat classical QTT
+- Exponential memory savings on ordinary computers (laptops/workstations/HPC)
+- **Baseline:** any robust quantum-advantage claim must beat classical tensor networks
 
 ### Exponential $\chi$ → Quantum regime?
 
-- When $\chi \sim 2^{n/2}$, classical compression breaks down
+- When $\chi \sim 2^n$, tensor-network compression breaks down
 - This is where a **quantum computer might help**
 - High entanglement is **necessary**, not sufficient (loading & readout still cost)
 :::
@@ -262,7 +261,7 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
   - $s_1$: coarsest split (left vs. right half)
   - $s_n$: finest grid spacing
 - Multiple variables $f(x, y, \dots)$ simply concatenate qubit registers
-- Every quantum-state compression tool now compresses **engineering fields** [@garcia2021]
+- Discretized fields (displacement, stress, temperature) become **MPS/QTT states**—the same SVD compression applies directly [@garcia2021]
 :::
 
 ::: right
