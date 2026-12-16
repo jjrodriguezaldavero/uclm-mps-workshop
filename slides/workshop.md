@@ -57,38 +57,42 @@ December 18, 2026
 
 ---
 
-## Roadmap {.layout-1-1 columns="50 50"}
+## Roadmap {.layout-free}
 
-::: left {font-size="0.80em"}
-### Block 1 · Theory: Quantum & QTT
-
-- Curse of dimensionality & quantum promise
-- Entanglement, MPS & DMRG
-- Quantics (QTT) & compressed linear algebra
-
-### Block 2 · Practice: SeeMPS Demo
-
-- `1_seemps_basics.ipynb` *(live coding)*
-- Product states, truncation precision & MPOs
-- Scaling to $2^{40}$ points with TCI
+::: overlay {#roadmap-title type="markdown" x="5" y="5" w="90" h="10" z="10"}
+## Roadmap
 :::
 
-::: right {font-size="0.80em"}
-### Block 3 · Theory: PDEs in Mechanics
+::: overlay {#bar1-bg type="shape" shape="rounded-rectangle" x="5" y="18" w="90" h="15.5" z="1" fill="#EEF3F8" stroke="#B4C8DF" stroke-width="1.5"}
+:::
+::: overlay {#bar1-txt type="markdown" x="8" y="19.5" w="84" h="13" z="10" font-size="0.82em"}
+**1.1 · Theory — Quantum-Inspired Numerics** *(~18 min)*  
+Curse of dimensionality, quantum states & entanglement, MPS/DMRG, Quantics (QTT) & compressed linear algebra
+:::
 
-- Linear elasticity & weak formulation
-- Why **Chebyshev–Galerkin** in QTT
-- All-at-once parametric solves & quantum bridge
+::: overlay {#bar2-bg type="shape" shape="rounded-rectangle" x="5" y="36.5" w="90" h="15.5" z="1" fill="#E9F6F5" stroke="#99D1CC" stroke-width="1.5"}
+:::
+::: overlay {#bar2-txt type="markdown" x="8" y="38" w="84" h="13" z="10" font-size="0.82em"}
+**1.2 · Practice — Live Demo with SeeMPS** *(~8 min · `1_seemps_basics.ipynb`)*  
+Exact product states, Schmidt truncation precision vs. cost, MPO operators & scaling to $2^{40}$ points with TCI
+:::
 
-### Block 4 · Practice: Parametric Elasticity
+::: overlay {#bar3-bg type="shape" shape="rounded-rectangle" x="5" y="55" w="90" h="15.5" z="1" fill="#EEF3F8" stroke="#B4C8DF" stroke-width="1.5"}
+:::
+::: overlay {#bar3-txt type="markdown" x="8" y="56.5" w="84" h="13" z="10" font-size="0.82em"}
+**2.1 · Theory — Chebyshev–Galerkin QTT for Mechanics** *(~15 min · `arXiv:2611.06552`)*  
+Linear elasticity weak form, why Chebyshev–Galerkin, solving millions of problems at once & quantum bridge
+:::
 
-- `2_parametric_mechanics.ipynb` *(live coding)*
-- Solving the full parameter space at once
-- Speedup & memory benchmark vs. dense solvers
+::: overlay {#bar4-bg type="shape" shape="rounded-rectangle" x="5" y="73.5" w="90" h="15.5" z="1" fill="#E9F6F5" stroke="#99D1CC" stroke-width="1.5"}
+:::
+::: overlay {#bar4-txt type="markdown" x="8" y="75" w="84" h="13" z="10" font-size="0.82em"}
+**2.2 · Practice — Parametric Elasticity All at Once** *(~9 min · `2_parametric_mechanics.ipynb`)*  
+Single-solve parametric elasticity, interactive parameter slider & speedup benchmark vs. dense solvers
 :::
 
 ::: footer
-Four alternating blocks (~55 min + Q&A): Theory 1 → Practice 1 → Theory 2 → Practice 2
+Four alternating blocks (~55 min + 5 min Q&A)
 :::
 
 ::: notes
