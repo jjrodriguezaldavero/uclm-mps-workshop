@@ -130,6 +130,10 @@ Four alternating blocks: Theory → Practice → Theory → Practice
 ![](figures/quantum_computer.jpg){fit=cover focus="50 45"}
 :::
 
+::: overlay {#div1-credit type="markdown" x="5" y="91" w="46" h="7" z="10" font-size="0.52em" color="#64748B"}
+Image: Quantum Spain (`quantumspain-project.es/wp-content/uploads/2025/04/Ordenador-Cuantico_Quantum-Spain_4-scaled.jpg`)
+:::
+
 ::: notes
 [0:15] Let's start with Block 1.1: how quantum computing motivates a completely different way to store and manipulate high-dimensional functions and operators on classical hardware.
 :::
@@ -145,9 +149,9 @@ FEM, FD, and spectral methods turn fields into **vectors** and PDEs into **matri
 
 ### Engineering goes beyond 3D
 
-Design parameters, material properties ($E, \nu$), load positions, and uncertainty add extra coordinates: $\text{Memory} \sim N^d$.
+Design parameters and material properties ($E, \nu$), load positions, and uncertainty add extra coordinates: $\text{Memory} \sim N^d$.
 
-- **3D spectral elasticity** ($100^3$ modes): dense operator $\approx \mathbf{70\text{ TB}}$
+- **3D linear elasticity** ($100^3$ modes): dense operator $\approx \mathbf{70\text{ TB}}$
 - **Parametric / UQ** ($d \ge 6$): even one vector exceeds HPC memory
 :::
 
@@ -161,4 +165,35 @@ To go beyond 3D, we need a representation whose cost does not scale as Nᵈ.
 
 ::: notes
 [1:30] Every numerical method in mechanics turns functions into vectors and PDEs into linear systems Au = b. In 1D, 2D, or 3D, standard discretizations work well—although even 3D spectral elasticity already produces a 70 TB dense stiffness matrix. The real wall hits the moment we move beyond a single 3D solve: sweeping over design parameters, varying material properties, or quantifying uncertainty adds extra coordinates, and memory explodes exponentially as N^d. To break this wall, we need a representation whose cost does not scale exponentially with dimension—which brings us directly to quantum computing.
+:::
+
+---
+
+## The quantum promise: $n$ qubits, $2^n$ amplitudes {.layout-1-1 columns="45 55"}
+
+::: left {font-size="0.74em"}
+An $n$-qubit register holds $2^n$ complex amplitudes:
+
+\[
+|\psi\rangle = \sum_{s_1,\dots,s_n \in \{0,1\}} \psi_{s_1 s_2 \dots s_n}\, |s_1 s_2 \dots s_n\rangle
+\]
+
+- Up to normalization ($\sum |\psi|^2 = 1$), $|\psi\rangle$ encodes an **arbitrary vector** of length $2^n$
+- Every added qubit **doubles** the size: 50 qubits $\approx \mathbf{18\text{ PB}}$
+
+### Polylogarithmic complexity
+
+Quantum linear algebra operates on $N = 2^n$ unknowns with $\mathcal{O}(\mathrm{poly}\log N)$ qubits and gates—an **exponential compression**.
+:::
+
+::: right
+![](figures/quantum_promise.svg){fit=contain}
+:::
+
+::: footer
+Caveat: fault-tolerant quantum hardware is still emerging, and loading/reading classical data is not free.
+:::
+
+::: notes
+[2:00] Why does quantum computing attract so much attention for high-dimensional problems? A classical bit stores 0 or 1, whereas a qubit lives in a superposition alpha|0> + beta|1>. Put n qubits together and the state vector has 2^n complex amplitudes: up to normalization, n qubits can encode an arbitrary vector of length 2^n. Adding just one qubit doubles the capacity—50 qubits already correspond to 18 petabytes. This exponential state space is the foundation of polylogarithmic quantum algorithms. Of course, real quantum hardware is still noisy and I/O is expensive—which raises a natural question: can we capture part of this compression classically today?
 :::
