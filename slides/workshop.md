@@ -257,11 +257,11 @@ Sample $f(x)$ on $N = 2^n$ grid points and write the index $j$ in **binary** [@k
 j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
 \]
 
-- Each bit $s_k \in \{0,1\}$ acts as a **qubit** resolving one length scale:
+- Each bit $s_k \in \{0,1\}$ "acts as a qubit" resolving one length scale:
   - $s_1$: coarsest split (left vs. right half)
   - $s_n$: finest grid spacing
 - Multiple variables $f(x, y, \dots)$ simply concatenate qubit registers
-- Fields (displacement, stress, temperature) become **MPS states** with the same compression properties [@garcia2021]
+- Physical fields (displacement, stress...) admit analogous MPS representations [@garcia2021]
 :::
 
 ::: right
@@ -277,16 +277,16 @@ j = \sum_{k=1}^{n} s_k\, 2^{\,n-k}, \qquad f(x_j) = \psi_{s_1 s_2 \dots s_n}
 ## Smoothness = low entanglement {.layout-1-1 columns="45 55"}
 
 ::: left {font-size="0.66em"}
-Smooth fields have weak correlations between distant length scales:
+Smooth functions have weak correlations and admit efficient MPS representations:
 
-- **Exponential:** $e^{ax} = \prod_{k=1}^n e^{a s_k / 2^k}$ is an exact **product state** ($\chi = 1$)
-- **Polynomials** of degree $p$: exact rank $\chi \le p + 1$
-- **White noise:** $\chi \sim 2^{n/2}$ (maximally entangled, no compression)
+- **Exponential:** $e^{ax}$ is a product state ($\chi = 1$)
+- **Polynomials:** degree $p \to \chi \le p + 1$
+- **Noise:** $\chi \sim 2^n$ (no compression)
 
 ### Rigorous in 1D, empirical in high $d$
 
 - **1D:** bounded MPS rank for smooth functions is **rigorously proven**
-- **High $d$:** smooth fields **empirically** keep low von Neumann entropy $S_{\mathrm{vN}}$ and small $\chi$
+- **High $d$:** smooth fields **empirically** keep small $\chi$
 - $2^{40} \approx 10^{12}$ grid points of a smooth field fit in **a few KB**
 :::
 
