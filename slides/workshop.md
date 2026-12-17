@@ -389,16 +389,16 @@ x = np.linspace(-1, 1, 2**20)
 *Notebook:* `notebooks/1_seemps_basics.ipynb`
 :::
 
-::: overlay {#div12-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
+::: overlay {#div12-qrbox type="shape" shape="rectangle" x="63" y="17" w="30" h="53.3" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" rx="14"}
 :::
 
-::: overlay {#div12-qrtxt type="markdown" x="65" y="39" w="26" h="14" z="10" font-size="0.82em" color="#64748B" align="center"}
-**QR PLACEHOLDER**  
-*Workshop Repo & Colab*
+::: overlay {#div12-qr type="image" x="64.5" y="19.5" w="27" h="48.3" z="10"}
+![](figures/qr_nb1_colab.svg){fit=contain}
 :::
 
-::: overlay {#div12-qrcap type="markdown" x="61" y="74" w="34" h="10" z="10" font-size="0.68em" color="#475569" align="center"}
-Scan to follow along live in `notebooks/1_seemps_basics.ipynb`
+::: overlay {#div12-qrcap type="markdown" x="55" y="72.5" w="44" h="17" z="10" font-size="0.50em" color="#334155" align="center"}
+**Scan to run in Google Colab**  
+[https://colab.research.google.com/github/jjrodriguezaldavero/uclm-mps-workshop/blob/main/notebooks/1_seemps_basics.ipynb](https://colab.research.google.com/github/jjrodriguezaldavero/uclm-mps-workshop/blob/main/notebooks/1_seemps_basics.ipynb)
 :::
 
 ---
@@ -685,16 +685,16 @@ The MPS formulation is a starting point toward **quantum spectral PDE solvers** 
 *Notebook:* `notebooks/2_parametric_mechanics.ipynb`
 :::
 
-::: overlay {#div22-qrbox type="shape" shape="rectangle" x="63" y="18" w="30" h="53.3" z="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" rx="14"}
+::: overlay {#div22-qrbox type="shape" shape="rectangle" x="63" y="17" w="30" h="53.3" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" rx="14"}
 :::
 
-::: overlay {#div22-qrtxt type="markdown" x="65" y="39" w="26" h="14" z="10" font-size="0.82em" color="#64748B" align="center"}
-**QR PLACEHOLDER**  
-*Workshop Repo & Colab*
+::: overlay {#div22-qr type="image" x="64.5" y="19.5" w="27" h="48.3" z="10"}
+![](figures/qr_nb2_colab.svg){fit=contain}
 :::
 
-::: overlay {#div22-qrcap type="markdown" x="61" y="74" w="34" h="10" z="10" font-size="0.68em" color="#475569" align="center"}
-Scan to follow along live in `notebooks/2_parametric_mechanics.ipynb`
+::: overlay {#div22-qrcap type="markdown" x="55" y="72.5" w="44" h="17" z="10" font-size="0.50em" color="#334155" align="center"}
+**Scan to run in Google Colab**  
+[https://colab.research.google.com/github/jjrodriguezaldavero/uclm-mps-workshop/blob/main/notebooks/2_parametric_mechanics.ipynb](https://colab.research.google.com/github/jjrodriguezaldavero/uclm-mps-workshop/blob/main/notebooks/2_parametric_mechanics.ipynb)
 :::
 
 ---
@@ -732,4 +732,16 @@ Platform on Quantum Technologies (PTI-QTEP+) and the State Research Agency throu
 
 ::: overlay {#q-qec type="image" x="6" y="69" w="28" h="14" z="10"}
 ![](figures/qec4qea.png){fit=contain}
+:::
+
+::: overlay {#q-qrbox type="shape" shape="rectangle" x="60.5" y="21" w="35" h="61" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" rx="14"}
+:::
+
+::: overlay {#q-qr type="image" x="65.5" y="23.5" w="25" h="44.8" z="10"}
+![](figures/qr_repo.svg){fit=contain}
+:::
+
+::: overlay {#q-qrcap type="markdown" x="61.5" y="70.5" w="33" h="10" z="10" font-size="0.54em" color="#1E293B" align="center"}
+**Slides & Colab notebooks**  
+[https://github.com/jjrodriguezaldavero/uclm-mps-workshop](https://github.com/jjrodriguezaldavero/uclm-mps-workshop)
 :::
