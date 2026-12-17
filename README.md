@@ -11,12 +11,10 @@ Joint work with *Ángel de la Rosa Velasco* (URJC) and *Juan José García-Ripol
 
 ## Live Notebooks (Run in Google Colab)
 
-> Replace `<REPO_NAME>` below with your GitHub repository name once published.
-
 | Block | Notebook | Topic | Open in Colab |
 |---|---|---|---|
-| **1.2 · Practice** | [`notebooks/1_seemps_basics.ipynb`](notebooks/1_seemps_basics.ipynb) | Exact product states ($2^{40}$ points), SVD & finite-precision MPS/MPO algebra, 1D/2D Tensor Cross-Interpolation (TCI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jjrodriguezaldavero/<REPO_NAME>/blob/main/notebooks/1_seemps_basics.ipynb) |
-| **2.2 · Practice** | [`notebooks/2_parametric_mechanics.ipynb`](notebooks/2_parametric_mechanics.ipynb) | Cantilevered square elastic plate ($[0,1]^2$, clamped at $x=0$): 65,536 point-load positions solved all at once + interactive 3D sliders | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jjrodriguezaldavero/<REPO_NAME>/blob/main/notebooks/2_parametric_mechanics.ipynb) |
+| **1.2 · Practice** | [`notebooks/1_seemps_basics.ipynb`](notebooks/1_seemps_basics.ipynb) | Exact product states ($2^{40}$ points), SVD & finite-precision MPS/MPO algebra, 1D/2D Tensor Cross-Interpolation (TCI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jjrodriguezaldavero/uclm-mps-workshop/blob/main/notebooks/1_seemps_basics.ipynb) |
+| **2.2 · Practice** | [`notebooks/2_parametric_mechanics.ipynb`](notebooks/2_parametric_mechanics.ipynb) | Cantilevered square elastic plate ($[0,1]^2$, clamped at $x=0$): 65,536 point-load positions solved all at once + interactive 3D sliders | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jjrodriguezaldavero/uclm-mps-workshop/blob/main/notebooks/2_parametric_mechanics.ipynb) |
 
 ## Slides
 
@@ -27,8 +25,8 @@ Joint work with *Ángel de la Rosa Velasco* (URJC) and *Juan José García-Ripol
 Requires Python $\ge 3.12$ and [`uv`](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/jjrodriguezaldavero/<REPO_NAME>.git
-cd <REPO_NAME>
+git clone https://github.com/jjrodriguezaldavero/uclm-mps-workshop.git
+cd uclm-mps-workshop
 uv sync
 uv run jupyter lab
 ```

@@ -17,10 +17,6 @@ dependencies = [
 [dependency-groups]
 dev = ["jupyterlab>=4.0", "nbconvert>=7.0", "ipykernel>=6.0"]
 
-[tool.uv.sources]
-# Local development: use the local checkout instead of GitHub.
-seemps_galerkin = { path = "../../../Projects/Published/ChebyshevGalerkin/CodeProductized", editable = true }
-
 [tool.hatch.metadata]
 allow-direct-references = true
 
