@@ -12,6 +12,8 @@ dependencies = [
   "scipy>=1.14",
   "matplotlib>=3.8",
   "plotly>=5.0",
+  "ipywidgets>=8.0",
+  "anywidget>=0.9",
 ]
 
 [dependency-groups]

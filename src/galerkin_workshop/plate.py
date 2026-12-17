@@ -221,81 +221,137 @@ def plot_interactive_cantilever_3d(
     y0_grid: np.ndarray,
     n_sp: int,
     n_p: int,
-) -> None:
-    """Native Plotly 3D cantilevered plate with slider + Play sweeping bending and torsion."""
-    # Path: (1) wall -> tip along centerline (bending), then (2) tip sweep y0 across free edge (torsion)
-    bend_x = np.linspace(0.15, 0.92, 11)
-    bend_y = np.full_like(bend_x, 0.50)
-    tors_y = np.concatenate([np.linspace(0.55, 0.92, 7), np.linspace(0.85, 0.08, 12)])
-    tors_x = np.full_like(tors_y, 0.92)
-    path_x = np.concatenate([bend_x, tors_x])
-    path_y = np.concatenate([bend_y, tors_y])
+):
+    """Interactive 3D cantilevered plate with TWO independent sliders for load position (x0, y0).
 
-    # Undeformed translucent reference plane & clamped wall
-    ref_plane = go.Surface(
-        x=[0, 1], y=[0, 1], z=[[0, 0], [0, 0]],
-        colorscale=[[0, "#94A3B8"], [1, "#94A3B8"]], showscale=False, opacity=0.18, hoverinfo="skip",
+    Uses Plotly FigureWidget + ipywidgets FloatSliders for flicker-free 3D rotation and live
+    0.2 ms MPS slicing across all (2^n_p)^2 load positions, with a Matplotlib 3D fallback.
+    """
+    from IPython.display import display
+    import ipywidgets as widgets
+
+    sx = widgets.FloatSlider(
+        value=0.85,
+        min=float(x0_grid.min()),
+        max=float(x0_grid.max()),
+        step=0.01,
+        description="Load x₀:",
+        continuous_update=True,
+        readout_format=".2f",
+        layout=widgets.Layout(width="340px"),
     )
-    clamped_wall = go.Mesh3d(
-        x=[0, 0, 0, 0], y=[0, 1, 1, 0], z=[-0.095, -0.095, 0.03, 0.03],
-        i=[0, 0], j=[1, 2], k=[2, 3], color="#334155", opacity=0.35, hoverinfo="skip",
+    sy = widgets.FloatSlider(
+        value=0.50,
+        min=float(y0_grid.min()),
+        max=float(y0_grid.max()),
+        step=0.01,
+        description="Load y₀:",
+        continuous_update=True,
+        readout_format=".2f",
+        layout=widgets.Layout(width="340px"),
     )
+    readout = widgets.HTML()
 
-    frames, steps = [], []
-    for k, (px, py) in enumerate(zip(path_x, path_y)):
-        w_sl, x0_k, y0_k = slice_cantilever_mps(w_mps, x0_grid, y0_grid, float(px), float(py), n_sp, n_p)
-        ix_l, iy_l = int(np.argmin(np.abs(x_sp - x0_k))), int(np.argmin(np.abs(x_sp - y0_k)))
-        w_load = float(w_sl[ix_l, iy_l])
+    def _slice_data(x0: float, y0: float):
+        w_sl, rx, ry = slice_cantilever_mps(w_mps, x0_grid, y0_grid, x0, y0, n_sp, n_p)
+        ix_l = int(np.argmin(np.abs(x_sp - rx)))
+        iy_l = int(np.argmin(np.abs(x_sp - ry)))
+        return w_sl, rx, ry, float(w_sl[ix_l, iy_l])
 
-        surface = go.Surface(
-            x=x_sp, y=x_sp, z=w_sl.T, colorscale="Viridis", cmin=-0.090, cmax=0.0,
-            showscale=(k == 0), colorbar=dict(title="w", len=0.7),
-            contours=dict(z=dict(show=True, usecolormap=False, color="rgba(255,255,255,0.28)", width=1)),
+    w0, rx0, ry0, wl0 = _slice_data(sx.value, sy.value)
+    readout.value = f"<b style='color:#0F766E'>max |w| = {np.max(np.abs(w0)):.4f}</b>"
+
+    try:
+        fig = go.FigureWidget(
+            data=[
+                go.Surface(
+                    x=x_sp,
+                    y=x_sp,
+                    z=w0.T,
+                    colorscale="Viridis",
+                    cmin=-0.090,
+                    cmax=0.0,
+                    colorbar=dict(title="w", len=0.7),
+                    contours=dict(
+                        z=dict(show=True, usecolormap=False, color="rgba(255,255,255,0.28)", width=1)
+                    ),
+                ),
+                go.Scatter3d(
+                    x=[rx0, rx0],
+                    y=[ry0, ry0],
+                    z=[wl0 + 0.045, wl0],
+                    mode="lines+markers",
+                    line=dict(color="#E11D48", width=8),
+                    marker=dict(size=[3, 8], color="#E11D48", symbol=["circle", "diamond"]),
+                    showlegend=False,
+                ),
+                go.Surface(
+                    x=[0, 1],
+                    y=[0, 1],
+                    z=[[0, 0], [0, 0]],
+                    colorscale=[[0, "#94A3B8"], [1, "#94A3B8"]],
+                    showscale=False,
+                    opacity=0.18,
+                    hoverinfo="skip",
+                ),
+                go.Mesh3d(
+                    x=[0, 0, 0, 0],
+                    y=[0, 1, 1, 0],
+                    z=[-0.095, -0.095, 0.03, 0.03],
+                    i=[0, 0],
+                    j=[1, 2],
+                    k=[2, 3],
+                    color="#334155",
+                    opacity=0.35,
+                    hoverinfo="skip",
+                ),
+            ]
         )
-        load_arrow = go.Scatter3d(
-            x=[x0_k, x0_k], y=[y0_k, y0_k], z=[w_load + 0.045, w_load],
-            mode="lines+markers", line=dict(color="#E11D48", width=8),
-            marker=dict(size=[3, 8], color="#E11D48", symbol=["circle", "diamond"]),
+        fig.update_layout(
+            title="Cantilevered Plate (Clamped at x = 0) — Drag Sliders to Move Point Load (x₀, y₀)",
+            width=800,
+            height=500,
+            margin=dict(l=0, r=0, t=42, b=0),
             showlegend=False,
-        )
-        frames.append(go.Frame(data=[surface, load_arrow, ref_plane, clamped_wall], name=str(k)))
-        steps.append(
-            dict(
-                method="animate",
-                label=f"({x0_k:.2f}, {y0_k:.2f})",
-                args=[[str(k)], dict(mode="immediate", frame=dict(duration=0, redraw=True))],
-            )
+            scene=dict(
+                xaxis=dict(title="x (clamped at 0)", range=[0, 1]),
+                yaxis=dict(title="y", range=[0, 1]),
+                zaxis=dict(title="Deflection w", range=[-0.095, 0.045]),
+                aspectmode="manual",
+                aspectratio=dict(x=1.15, y=1.0, z=0.62),
+                camera=dict(eye=dict(x=1.55, y=-1.55, z=0.88)),
+            ),
+            uirevision="keep",
         )
 
-    fig = go.Figure(data=frames[0].data, frames=frames)
-    fig.update_layout(
-        title="Cantilevered Plate (Clamped at x = 0) — Drag Slider to Move Point Load (x₀, y₀)",
-        width=820,
-        height=540,
-        showlegend=False,
-        scene=dict(
-            xaxis=dict(title="x (clamped at 0)", range=[0, 1]),
-            yaxis=dict(title="y", range=[0, 1]),
-            zaxis=dict(title="Deflection w", range=[-0.095, 0.045]),
-            aspectmode="manual",
-            aspectratio=dict(x=1.15, y=1.0, z=0.62),
-            camera=dict(eye=dict(x=1.55, y=-1.55, z=0.88)),
-        ),
-        sliders=[dict(active=0, currentvalue={"prefix": "Load (x₀, y₀) = "}, steps=steps)],
-        updatemenus=[
-            dict(
-                type="buttons",
-                showactive=False,
-                x=0.02,
-                y=0.02,
-                buttons=[
-                    dict(
-                        label="Play",
-                        method="animate",
-                        args=[None, dict(frame=dict(duration=110, redraw=True), fromcurrent=True)],
-                    )
-                ],
-            )
-        ],
-    )
-    fig.show()
+        def _update(_change=None):
+            w_sl, rx, ry, w_load = _slice_data(sx.value, sy.value)
+            with fig.batch_update():
+                fig.data[0].z = w_sl.T
+                fig.data[1].x = [rx, rx]
+                fig.data[1].y = [ry, ry]
+                fig.data[1].z = [w_load + 0.045, w_load]
+            readout.value = f"<b style='color:#0F766E'>max |w| = {np.max(np.abs(w_sl)):.4f}</b>"
+
+        sx.observe(_update, names="value")
+        sy.observe(_update, names="value")
+        display(widgets.VBox([widgets.HBox([sx, sy, readout]), fig]))
+    except ImportError:
+        # Fallback if anywidget is not installed (e.g. default Colab)
+        X, Y = np.meshgrid(x_sp, x_sp, indexing="ij")
+
+        def _draw(x0: float = 0.85, y0: float = 0.50):
+            w_sl, rx, ry, w_load = _slice_data(x0, y0)
+            fig = plt.figure(figsize=(6.4, 4.6))
+            ax = fig.add_subplot(111, projection="3d")
+            wall = [[(0, 0, -0.095), (0, 1, -0.095), (0, 1, 0.03), (0, 0, 0.03)]]
+            ax.add_collection3d(Poly3DCollection(wall, facecolor="#334155", alpha=0.28, edgecolor="#0F172A"))
+            ax.plot_surface(X, Y, w_sl, cmap="viridis", vmin=-0.088, vmax=0.0, edgecolor="#1E293B", lw=0.25)
+            ax.quiver(rx, ry, w_load + 0.042, 0, 0, -0.038, color="#E11D48", lw=2.6, arrow_length_ratio=0.32)
+            ax.set(xlim=(0, 1), ylim=(0, 1), zlim=(-0.095, 0.045), xlabel="$x$", ylabel="$y$", zlabel="$w$")
+            ax.set_box_aspect((1.15, 1.0, 0.65))
+            ax.view_init(elev=24, azim=-56)
+            ax.set_title(f"Load ({rx:.2f}, {ry:.2f}) · max |w| = {np.max(np.abs(w_sl)):.4f}")
+            plt.show()
+
+        return widgets.interact(_draw, x0=sx, y0=sy)
