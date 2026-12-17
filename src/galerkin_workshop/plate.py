@@ -6,12 +6,12 @@ solved for all (2^n_load)^2 point-load positions (x0, y0) simultaneously in MPS 
 
 from __future__ import annotations
 
-import json
 import time
 
-from IPython.display import HTML, display
 import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
+import plotly.graph_objects as go
 from seemps.analysis.mesh import ChebyshevInterval, Mesh
 from seemps.state import MPS
 from seemps_galerkin.problem import (
@@ -153,7 +153,7 @@ def plot_benchmark(
     plt.show()
 
 
-def plot_cantilever_snapshots(
+def plot_cantilever_bending_3d(
     w_mps: MPS,
     x_sp: np.ndarray,
     x0_grid: np.ndarray,
@@ -161,29 +161,56 @@ def plot_cantilever_snapshots(
     n_sp: int,
     n_p: int,
 ) -> None:
-    """Show 4 physically distinct load cases: near wall, mid-center, free tip, free corner."""
+    """3D views of the bending cantilevered plate: near wall, tip bending, and corner torsion."""
     cases = [
-        ("Near wall", (0.20, 0.50)),
-        ("Mid-plate", (0.55, 0.50)),
+        ("Near clamped wall", (0.22, 0.50)),
         ("Free tip (bending)", (0.92, 0.50)),
-        ("Free corner (torsion)", (0.92, 0.90)),
+        ("Free corner (bending + torsion)", (0.92, 0.90)),
     ]
     X, Y = np.meshgrid(x_sp, x_sp, indexing="ij")
-    fig, axes = plt.subplots(1, 4, figsize=(12.2, 3.1))
-    levels = np.linspace(-0.095, 0.0, 25)
-    for ax, (title, (tx, ty)) in zip(axes, cases):
-        w_sl, x0, y0 = slice_cantilever_mps(w_mps, x0_grid, y0_grid, tx, ty, n_sp, n_p)
-        im = ax.contourf(X, Y, w_sl, levels=levels, cmap="viridis")
-        ax.plot([0, 0], [0, 1], color="#0F172A", lw=4.5)
-        ax.plot(x0, y0, "rx", ms=9, mew=2.5)
-        ax.set_aspect("equal")
-        ax.set_xlim(-0.03, 1.02)
-        ax.set_ylim(0.0, 1.0)
-        ax.set_xticks([0, 0.5, 1])
-        ax.set_yticks([0, 0.5, 1])
-        ax.set_title(f"{title}\nmax |w| = {np.max(np.abs(w_sl)):.3f}", fontsize=9.5)
+    fig = plt.figure(figsize=(13.2, 4.2))
 
-    fig.colorbar(im, ax=axes.ravel().tolist(), shrink=0.82, label="Deflection $w(x, y)$")
+    for k, (title, (tx, ty)) in enumerate(cases, 1):
+        ax = fig.add_subplot(1, 3, k, projection="3d")
+        w_sl, x0, y0 = slice_cantilever_mps(w_mps, x0_grid, y0_grid, tx, ty, n_sp, n_p)
+
+        # Clamped rigid wall at x = 0
+        wall = [[(0, 0, -0.095), (0, 1, -0.095), (0, 1, 0.03), (0, 0, 0.03)]]
+        ax.add_collection3d(Poly3DCollection(wall, facecolor="#334155", alpha=0.28, edgecolor="#0F172A", lw=1.2))
+
+        # Undeformed flat reference plate at z = 0
+        ax.plot_wireframe(
+            np.array([[0, 0], [1, 1]]),
+            np.array([[0, 1], [0, 1]]),
+            np.zeros((2, 2)),
+            color="#94A3B8",
+            lw=1.0,
+            ls="--",
+        )
+
+        # Deformed plate surface
+        ax.plot_surface(
+            X, Y, w_sl, cmap="viridis", vmin=-0.088, vmax=0.0,
+            edgecolor="#1E293B", linewidth=0.25, antialiased=True, alpha=0.95,
+        )
+
+        # Downward red force arrow at (x0, y0)
+        ix_l = int(np.argmin(np.abs(x_sp - x0)))
+        iy_l = int(np.argmin(np.abs(x_sp - y0)))
+        w_load = float(w_sl[ix_l, iy_l])
+        ax.quiver(x0, y0, w_load + 0.042, 0, 0, -0.038, color="#E11D48", lw=2.6, arrow_length_ratio=0.32)
+
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_zlim(-0.095, 0.045)
+        ax.set_box_aspect((1.15, 1.0, 0.65))
+        ax.view_init(elev=24, azim=-56)
+        ax.set_xlabel("$x$ (clamped at 0)", labelpad=4, fontsize=8.5)
+        ax.set_ylabel("$y$", labelpad=4, fontsize=8.5)
+        ax.set_zlabel("$w$", labelpad=2, fontsize=8.5)
+        ax.set_title(f"{title}\nload ({x0:.2f}, {y0:.2f}) · max |w| = {np.max(np.abs(w_sl)):.3f}", fontsize=9.8)
+
+    plt.tight_layout()
     plt.show()
 
 
@@ -194,115 +221,81 @@ def plot_interactive_cantilever_3d(
     y0_grid: np.ndarray,
     n_sp: int,
     n_p: int,
-    n_slider: int = 9,
 ) -> None:
-    """Interactive 3D cantilevered plate with two independent sliders for load position (x0, y0)."""
-    xs_s = np.linspace(float(x0_grid.min()), float(x0_grid.max()), n_slider)
-    ys_s = np.linspace(float(y0_grid.min()), float(y0_grid.max()), n_slider)
+    """Native Plotly 3D cantilevered plate with slider + Play sweeping bending and torsion."""
+    # Path: (1) wall -> tip along centerline (bending), then (2) tip sweep y0 across free edge (torsion)
+    bend_x = np.linspace(0.15, 0.92, 11)
+    bend_y = np.full_like(bend_x, 0.50)
+    tors_y = np.concatenate([np.linspace(0.55, 0.92, 7), np.linspace(0.85, 0.08, 12)])
+    tors_x = np.full_like(tors_y, 0.92)
+    path_x = np.concatenate([bend_x, tors_x])
+    path_y = np.concatenate([bend_y, tors_y])
 
-    # Pre-slice n_slider x n_slider surfaces from the single 4D MPS (~0.02 s total!)
-    Z_grid = []
-    x0_vals, y0_vals = [], []
-    for i, tx in enumerate(xs_s):
-        row = []
-        for j, ty in enumerate(ys_s):
-            w_sl, rx, ry = slice_cantilever_mps(w_mps, x0_grid, y0_grid, float(tx), float(ty), n_sp, n_p)
-            if j == 0:
-                x0_vals.append(round(rx, 3))
-            if i == 0:
-                y0_vals.append(round(ry, 3))
-            row.append(np.round(w_sl.T, 5).tolist())  # Plotly Surface expects z[iy, ix]
-        Z_grid.append(row)
+    # Undeformed translucent reference plane & clamped wall
+    ref_plane = go.Surface(
+        x=[0, 1], y=[0, 1], z=[[0, 0], [0, 0]],
+        colorscale=[[0, "#94A3B8"], [1, "#94A3B8"]], showscale=False, opacity=0.18, hoverinfo="skip",
+    )
+    clamped_wall = go.Mesh3d(
+        x=[0, 0, 0, 0], y=[0, 1, 1, 0], z=[-0.095, -0.095, 0.03, 0.03],
+        i=[0, 0], j=[1, 2], k=[2, 3], color="#334155", opacity=0.35, hoverinfo="skip",
+    )
 
-    uid = f"cantilever3d_{int(time.time() * 1000) % 100000}"
-    payload = json.dumps({
-        "x": np.round(x_sp, 4).tolist(),
-        "y": np.round(x_sp, 4).tolist(),
-        "x0": x0_vals,
-        "y0": y0_vals,
-        "Z": Z_grid,
-    })
+    frames, steps = [], []
+    for k, (px, py) in enumerate(zip(path_x, path_y)):
+        w_sl, x0_k, y0_k = slice_cantilever_mps(w_mps, x0_grid, y0_grid, float(px), float(py), n_sp, n_p)
+        ix_l, iy_l = int(np.argmin(np.abs(x_sp - x0_k))), int(np.argmin(np.abs(x_sp - y0_k)))
+        w_load = float(w_sl[ix_l, iy_l])
 
-    html = f"""
-    <div style="font-family: sans-serif; max-width: 820px;">
-      <div style="display:flex; gap:28px; align-items:center; padding:8px 12px; background:#F8FAFC;
-                  border:1px solid #CBD5E1; border-radius:8px; margin-bottom:6px;">
-        <label style="font-size:14px;">
-          <b>Load x<sub>0</sub>:</b>
-          <input id="{uid}_sx" type="range" min="0" max="{n_slider - 1}" value="{n_slider - 2}"
-                 style="vertical-align:middle; width:180px;">
-          <span id="{uid}_vx">{x0_vals[-2]:.2f}</span>
-        </label>
-        <label style="font-size:14px;">
-          <b>Load y<sub>0</sub>:</b>
-          <input id="{uid}_sy" type="range" min="0" max="{n_slider - 1}" value="{n_slider // 2}"
-                 style="vertical-align:middle; width:180px;">
-          <span id="{uid}_vy">{y0_vals[n_slider // 2]:.2f}</span>
-        </label>
-        <span id="{uid}_maxw" style="font-size:13px; color:#0F766E; font-weight:bold;"></span>
-      </div>
-      <div id="{uid}_plot" style="width:800px; height:490px;"></div>
-    </div>
-    <script>
-    (function() {{
-      const D = {payload};
-      const el = document.getElementById("{uid}_plot");
-      const sx = document.getElementById("{uid}_sx");
-      const sy = document.getElementById("{uid}_sy");
-      const vx = document.getElementById("{uid}_vx");
-      const vy = document.getElementById("{uid}_vy");
-      const mw = document.getElementById("{uid}_maxw");
+        surface = go.Surface(
+            x=x_sp, y=x_sp, z=w_sl.T, colorscale="Viridis", cmin=-0.090, cmax=0.0,
+            showscale=(k == 0), colorbar=dict(title="w", len=0.7),
+            contours=dict(z=dict(show=True, usecolormap=False, color="rgba(255,255,255,0.28)", width=1)),
+        )
+        load_arrow = go.Scatter3d(
+            x=[x0_k, x0_k], y=[y0_k, y0_k], z=[w_load + 0.045, w_load],
+            mode="lines+markers", line=dict(color="#E11D48", width=8),
+            marker=dict(size=[3, 8], color="#E11D48", symbol=["circle", "diamond"]),
+            showlegend=False,
+        )
+        frames.append(go.Frame(data=[surface, load_arrow, ref_plane, clamped_wall], name=str(k)))
+        steps.append(
+            dict(
+                method="animate",
+                label=f"({x0_k:.2f}, {y0_k:.2f})",
+                args=[[str(k)], dict(mode="immediate", frame=dict(duration=0, redraw=True))],
+            )
+        )
 
-      function renderPlot() {{
-        const ix = parseInt(sx.value), iy = parseInt(sy.value);
-        const z = D.Z[ix][iy];
-        const x0 = D.x0[ix], y0 = D.y0[iy];
-        vx.textContent = x0.toFixed(2);
-        vy.textContent = y0.toFixed(2);
-        let maxAbs = 0;
-        for (const r of z) for (const v of r) if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v);
-        mw.textContent = "max |w| = " + maxAbs.toFixed(4);
-
-        const traces = [
-          {{ type: "surface", x: D.x, y: D.y, z: z, colorscale: "Viridis", cmin: -0.095, cmax: 0.0,
-             colorbar: {{ title: "w", len: 0.7 }} }},
-          {{ type: "scatter3d", mode: "lines+markers",
-             x: [x0, x0], y: [y0, y0], z: [0.035, -0.095],
-             line: {{ color: "#E11D48", width: 7 }}, marker: {{ size: [4, 7], color: "#E11D48" }},
-             showlegend: false }},
-          {{ type: "scatter3d", mode: "lines",
-             x: [0, 0], y: [0, 1], z: [0, 0],
-             line: {{ color: "#0F172A", width: 9 }}, showlegend: false }}
-        ];
-        const layout = {{
-          margin: {{ l: 0, r: 0, t: 10, b: 0 }},
-          scene: {{
-            xaxis: {{ title: "x (0 = clamped)", range: [0, 1] }},
-            yaxis: {{ title: "y", range: [0, 1] }},
-            zaxis: {{ title: "Deflection w", range: [-0.10, 0.04] }},
-            aspectmode: "manual", aspectratio: {{ x: 1, y: 1, z: 0.5 }},
-            camera: {{ eye: {{ x: 1.55, y: -1.45, z: 0.95 }} }}
-          }},
-          uirevision: "keep"
-        }};
-        Plotly.react(el, traces, layout);
-      }}
-
-      function boot() {{
-        sx.addEventListener("input", renderPlot);
-        sy.addEventListener("input", renderPlot);
-        renderPlot();
-      }}
-
-      if (window.Plotly) {{
-        boot();
-      }} else {{
-        const s = document.createElement("script");
-        s.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
-        s.onload = boot;
-        document.head.appendChild(s);
-      }}
-    }})();
-    </script>
-    """
-    display(HTML(html))
+    fig = go.Figure(data=frames[0].data, frames=frames)
+    fig.update_layout(
+        title="Cantilevered Plate (Clamped at x = 0) — Drag Slider to Move Point Load (x₀, y₀)",
+        width=820,
+        height=540,
+        showlegend=False,
+        scene=dict(
+            xaxis=dict(title="x (clamped at 0)", range=[0, 1]),
+            yaxis=dict(title="y", range=[0, 1]),
+            zaxis=dict(title="Deflection w", range=[-0.095, 0.045]),
+            aspectmode="manual",
+            aspectratio=dict(x=1.15, y=1.0, z=0.62),
+            camera=dict(eye=dict(x=1.55, y=-1.55, z=0.88)),
+        ),
+        sliders=[dict(active=0, currentvalue={"prefix": "Load (x₀, y₀) = "}, steps=steps)],
+        updatemenus=[
+            dict(
+                type="buttons",
+                showactive=False,
+                x=0.02,
+                y=0.02,
+                buttons=[
+                    dict(
+                        label="Play",
+                        method="animate",
+                        args=[None, dict(frame=dict(duration=110, redraw=True), fromcurrent=True)],
+                    )
+                ],
+            )
+        ],
+    )
+    fig.show()
