@@ -35,7 +35,7 @@ uv run jupyter lab
 
 - **Chebyshev–Galerkin MPS method:** J. J. Rodríguez-Aldavero, Á. de la Rosa Velasco, and J. J. García-Ripoll, *A Tensor-Network Chebyshev–Galerkin Method for Boundary-Value Problems in Computational Mechanics*, [arXiv:2611.06552](https://arxiv.org/abs/2611.06552) (2026).
 - **SeeMPS library:** P. García-Molina, J. J. Rodríguez-Aldavero, J. Gidi, and J. J. García-Ripoll, *SeeMPS: A Python-based Matrix Product State and Tensor Train Library*, [arXiv:2601.16734](https://arxiv.org/abs/2601.16734) (2026) · [github.com/juanjosegarciaripoll/seemps2](https://github.com/juanjosegarciaripoll/seemps2).
-- **Galerkin solver:** [github.com/jjrodriguezaldavero/seemps-galerkin](https://github.com/jjrodriguezaldavero/seemps-galerkin).
+- **Paper code & data:** [github.com/jjrodriguezaldavero/SeeMPS_Galerkin](https://github.com/jjrodriguezaldavero/SeeMPS_Galerkin) (a lightweight `seemps_galerkin` package is bundled in [`src/seemps_galerkin`](src/seemps_galerkin) for 1-click Colab execution).
 
 ## Acknowledgements
 
