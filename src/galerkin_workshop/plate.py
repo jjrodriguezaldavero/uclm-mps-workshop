@@ -11,7 +11,6 @@ import time
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
-import plotly.graph_objects as go
 from seemps.analysis.mesh import ChebyshevInterval, Mesh
 from seemps.state import MPS
 from seemps_galerkin.problem import (
@@ -221,137 +220,64 @@ def plot_interactive_cantilever_3d(
     y0_grid: np.ndarray,
     n_sp: int,
     n_p: int,
-):
-    """Interactive 3D cantilevered plate with TWO independent sliders for load position (x0, y0).
-
-    Uses Plotly FigureWidget + ipywidgets FloatSliders for flicker-free 3D rotation and live
-    0.2 ms MPS slicing across all (2^n_p)^2 load positions, with a Matplotlib 3D fallback.
-    """
-    from IPython.display import display
+) -> None:
+    """Interactive 3D cantilevered plate with two standard ipywidgets sliders (x0, y0) and Matplotlib."""
     import ipywidgets as widgets
 
+    X, Y = np.meshgrid(x_sp, x_sp, indexing="ij")
     sx = widgets.FloatSlider(
         value=0.85,
         min=float(x0_grid.min()),
         max=float(x0_grid.max()),
-        step=0.01,
+        step=0.02,
         description="Load x₀:",
-        continuous_update=True,
         readout_format=".2f",
-        layout=widgets.Layout(width="340px"),
     )
     sy = widgets.FloatSlider(
         value=0.50,
         min=float(y0_grid.min()),
         max=float(y0_grid.max()),
-        step=0.01,
+        step=0.02,
         description="Load y₀:",
-        continuous_update=True,
         readout_format=".2f",
-        layout=widgets.Layout(width="340px"),
     )
-    readout = widgets.HTML()
 
-    def _slice_data(x0: float, y0: float):
+    def _draw(x0: float = 0.85, y0: float = 0.50) -> None:
         w_sl, rx, ry = slice_cantilever_mps(w_mps, x0_grid, y0_grid, x0, y0, n_sp, n_p)
         ix_l = int(np.argmin(np.abs(x_sp - rx)))
         iy_l = int(np.argmin(np.abs(x_sp - ry)))
-        return w_sl, rx, ry, float(w_sl[ix_l, iy_l])
+        w_load = float(w_sl[ix_l, iy_l])
 
-    w0, rx0, ry0, wl0 = _slice_data(sx.value, sy.value)
-    readout.value = f"<b style='color:#0F766E'>max |w| = {np.max(np.abs(w0)):.4f}</b>"
+        fig = plt.figure(figsize=(6.8, 4.8))
+        ax = fig.add_subplot(111, projection="3d")
 
-    try:
-        fig = go.FigureWidget(
-            data=[
-                go.Surface(
-                    x=x_sp,
-                    y=x_sp,
-                    z=w0.T,
-                    colorscale="Viridis",
-                    cmin=-0.090,
-                    cmax=0.0,
-                    colorbar=dict(title="w", len=0.7),
-                    contours=dict(
-                        z=dict(show=True, usecolormap=False, color="rgba(255,255,255,0.28)", width=1)
-                    ),
-                ),
-                go.Scatter3d(
-                    x=[rx0, rx0],
-                    y=[ry0, ry0],
-                    z=[wl0 + 0.045, wl0],
-                    mode="lines+markers",
-                    line=dict(color="#E11D48", width=8),
-                    marker=dict(size=[3, 8], color="#E11D48", symbol=["circle", "diamond"]),
-                    showlegend=False,
-                ),
-                go.Surface(
-                    x=[0, 1],
-                    y=[0, 1],
-                    z=[[0, 0], [0, 0]],
-                    colorscale=[[0, "#94A3B8"], [1, "#94A3B8"]],
-                    showscale=False,
-                    opacity=0.18,
-                    hoverinfo="skip",
-                ),
-                go.Mesh3d(
-                    x=[0, 0, 0, 0],
-                    y=[0, 1, 1, 0],
-                    z=[-0.095, -0.095, 0.03, 0.03],
-                    i=[0, 0],
-                    j=[1, 2],
-                    k=[2, 3],
-                    color="#334155",
-                    opacity=0.35,
-                    hoverinfo="skip",
-                ),
-            ]
-        )
-        fig.update_layout(
-            title="Cantilevered Plate (Clamped at x = 0) — Drag Sliders to Move Point Load (x₀, y₀)",
-            width=800,
-            height=500,
-            margin=dict(l=0, r=0, t=42, b=0),
-            showlegend=False,
-            scene=dict(
-                xaxis=dict(title="x (clamped at 0)", range=[0, 1]),
-                yaxis=dict(title="y", range=[0, 1]),
-                zaxis=dict(title="Deflection w", range=[-0.095, 0.045]),
-                aspectmode="manual",
-                aspectratio=dict(x=1.15, y=1.0, z=0.62),
-                camera=dict(eye=dict(x=1.55, y=-1.55, z=0.88)),
-            ),
-            uirevision="keep",
+        # Clamped rigid wall at x = 0 & undeformed reference plane at z = 0
+        wall = [[(0, 0, -0.095), (0, 1, -0.095), (0, 1, 0.03), (0, 0, 0.03)]]
+        ax.add_collection3d(Poly3DCollection(wall, facecolor="#334155", alpha=0.28, edgecolor="#0F172A", lw=1.2))
+        ax.plot_wireframe(
+            np.array([[0, 0], [1, 1]]),
+            np.array([[0, 1], [0, 1]]),
+            np.zeros((2, 2)),
+            color="#94A3B8",
+            lw=1.0,
+            ls="--",
         )
 
-        def _update(_change=None):
-            w_sl, rx, ry, w_load = _slice_data(sx.value, sy.value)
-            with fig.batch_update():
-                fig.data[0].z = w_sl.T
-                fig.data[1].x = [rx, rx]
-                fig.data[1].y = [ry, ry]
-                fig.data[1].z = [w_load + 0.045, w_load]
-            readout.value = f"<b style='color:#0F766E'>max |w| = {np.max(np.abs(w_sl)):.4f}</b>"
+        # Deformed plate + red point-load arrow
+        ax.plot_surface(
+            X, Y, w_sl, cmap="viridis", vmin=-0.088, vmax=0.0,
+            edgecolor="#1E293B", lw=0.25, antialiased=True, alpha=0.95,
+        )
+        ax.quiver(rx, ry, w_load + 0.042, 0, 0, -0.038, color="#E11D48", lw=2.8, arrow_length_ratio=0.32)
 
-        sx.observe(_update, names="value")
-        sy.observe(_update, names="value")
-        display(widgets.VBox([widgets.HBox([sx, sy, readout]), fig]))
-    except ImportError:
-        # Fallback if anywidget is not installed (e.g. default Colab)
-        X, Y = np.meshgrid(x_sp, x_sp, indexing="ij")
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_zlim(-0.095, 0.045)
+        ax.set_box_aspect((1.15, 1.0, 0.65))
+        ax.view_init(elev=24, azim=-56)
+        ax.set(xlabel="$x$ (clamped at 0)", ylabel="$y$", zlabel="Deflection $w$")
+        ax.set_title(f"Cantilevered Plate · load ({rx:.2f}, {ry:.2f}) · max |w| = {np.max(np.abs(w_sl)):.4f}")
+        plt.tight_layout()
+        plt.show()
 
-        def _draw(x0: float = 0.85, y0: float = 0.50):
-            w_sl, rx, ry, w_load = _slice_data(x0, y0)
-            fig = plt.figure(figsize=(6.4, 4.6))
-            ax = fig.add_subplot(111, projection="3d")
-            wall = [[(0, 0, -0.095), (0, 1, -0.095), (0, 1, 0.03), (0, 0, 0.03)]]
-            ax.add_collection3d(Poly3DCollection(wall, facecolor="#334155", alpha=0.28, edgecolor="#0F172A"))
-            ax.plot_surface(X, Y, w_sl, cmap="viridis", vmin=-0.088, vmax=0.0, edgecolor="#1E293B", lw=0.25)
-            ax.quiver(rx, ry, w_load + 0.042, 0, 0, -0.038, color="#E11D48", lw=2.6, arrow_length_ratio=0.32)
-            ax.set(xlim=(0, 1), ylim=(0, 1), zlim=(-0.095, 0.045), xlabel="$x$", ylabel="$y$", zlabel="$w$")
-            ax.set_box_aspect((1.15, 1.0, 0.65))
-            ax.view_init(elev=24, azim=-56)
-            ax.set_title(f"Load ({rx:.2f}, {ry:.2f}) · max |w| = {np.max(np.abs(w_sl)):.4f}")
-            plt.show()
-
-        return widgets.interact(_draw, x0=sx, y0=sy)
+    widgets.interact(_draw, x0=sx, y0=sy)
