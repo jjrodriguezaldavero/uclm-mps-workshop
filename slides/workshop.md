@@ -733,15 +733,3 @@ Platform on Quantum Technologies (PTI-QTEP+) and the State Research Agency throu
 ::: overlay {#q-qec type="image" x="6" y="69" w="28" h="14" z="10"}
 ![](figures/qec4qea.png){fit=contain}
 :::
-
-::: overlay {#q-qrbox type="shape" shape="rectangle" x="60.5" y="21" w="35" h="61" z="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" rx="14"}
-:::
-
-::: overlay {#q-qr type="image" x="65.5" y="23.5" w="25" h="44.8" z="10"}
-![](figures/qr_repo.svg){fit=contain}
-:::
-
-::: overlay {#q-qrcap type="markdown" x="61.5" y="70.5" w="33" h="10" z="10" font-size="0.54em" color="#1E293B" align="center"}
-**Slides & Colab notebooks**  
-[https://github.com/jjrodriguezaldavero/uclm-mps-workshop](https://github.com/jjrodriguezaldavero/uclm-mps-workshop)
-:::
