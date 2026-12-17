@@ -1,0 +1,45 @@
+# Quantum-Inspired Numerical Methods for Computational Mechanics
+
+**Online Workshop — UCLM Solid Mechanics Group**  
+*Juan José Rodríguez-Aldavero* (QuARC · IFF-CSIC)  
+Joint work with *Ángel de la Rosa Velasco* (URJC) and *Juan José García-Ripoll* (QuARC · IFF-CSIC)
+
+[![Preprint](https://img.shields.io/badge/arXiv-2611.06552-b31b1b.svg)](https://arxiv.org/abs/2611.06552)
+[![SeeMPS](https://img.shields.io/badge/SeeMPS-arXiv:2601.16734-2B5B84.svg)](https://arxiv.org/abs/2601.16734)
+
+---
+
+## Live Notebooks (Run in Google Colab)
+
+> Replace `<REPO_NAME>` below with your GitHub repository name once published.
+
+| Block | Notebook | Topic | Open in Colab |
+|---|---|---|---|
+| **1.2 · Practice** | [`notebooks/1_seemps_basics.ipynb`](notebooks/1_seemps_basics.ipynb) | Exact product states ($2^{40}$ points), SVD & finite-precision MPS/MPO algebra, 1D/2D Tensor Cross-Interpolation (TCI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jjrodriguezaldavero/<REPO_NAME>/blob/main/notebooks/1_seemps_basics.ipynb) |
+| **2.2 · Practice** | [`notebooks/2_parametric_mechanics.ipynb`](notebooks/2_parametric_mechanics.ipynb) | Cantilevered square elastic plate ($[0,1]^2$, clamped at $x=0$): 65,536 point-load positions solved all at once + interactive 3D sliders | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jjrodriguezaldavero/<REPO_NAME>/blob/main/notebooks/2_parametric_mechanics.ipynb) |
+
+## Slides
+
+- Compiled presentation PDF: [`slides/workshop.pdf`](slides/workshop.pdf) (built with [Quarkfoil](https://github.com/juanjosegarciaripoll/quarkfoil) from [`slides/workshop.md`](slides/workshop.md)).
+
+## Running Locally
+
+Requires Python $\ge 3.12$ and [`uv`](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/jjrodriguezaldavero/<REPO_NAME>.git
+cd <REPO_NAME>
+uv sync
+uv run jupyter lab
+```
+
+## References
+
+- **Chebyshev–Galerkin MPS method:** J. J. Rodríguez-Aldavero, Á. de la Rosa Velasco, and J. J. García-Ripoll, *A Tensor-Network Chebyshev–Galerkin Method for Boundary-Value Problems in Computational Mechanics*, [arXiv:2611.06552](https://arxiv.org/abs/2611.06552) (2026).
+- **SeeMPS library:** P. García-Molina, J. J. Rodríguez-Aldavero, J. Gidi, and J. J. García-Ripoll, *SeeMPS: A Python-based Matrix Product State and Tensor Train Library*, [arXiv:2601.16734](https://arxiv.org/abs/2601.16734) (2026) · [github.com/juanjosegarciaripoll/seemps2](https://github.com/juanjosegarciaripoll/seemps2).
+- **Galerkin solver:** [github.com/jjrodriguezaldavero/seemps-galerkin](https://github.com/jjrodriguezaldavero/seemps-galerkin).
+
+## Acknowledgements
+
+Thanks to **Prof. Rena C. Yu** and the **UCLM Solid Mechanics Group** for the invitation.  
+This work received funding from the **EuroHPC Joint Undertaking** under the **QEC4QEA** project (Grant No. `101194322`), CSIC Interdisciplinary Thematic Platform on Quantum Technologies (PTI-QTEP+), and the State Research Agency through Project No. `PDC2022-133486-I00`.
