@@ -65,7 +65,7 @@ December 18, 2026
 ::: overlay {#bar1-acc type="shape" shape="rectangle" x="5" y="18" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
 ::: overlay {#bar1-txt type="markdown" x="8.5" y="20.5" w="84" h="11.5" z="10" font-size="0.93em"}
-**1.1 · Theory — Quantum Computing & Quantum-Inspired Compression**  
+**1.1 · Theory — Quantum Computing & Quantum-Inspired Representations**  
 Why high dimensions hit a memory wall, how quantum states encode exponentially large vectors, and how tensor networks (MPS/MPO) compress them classically and efficiently.
 :::
 
@@ -83,7 +83,7 @@ Introduction to our Python library: SVD compression, finite-precision compressed
 ::: overlay {#bar3-acc type="shape" shape="rectangle" x="5" y="55" w="1.0" h="16" z="2" fill="#2B5B84" stroke="none"}
 :::
 ::: overlay {#bar3-txt type="markdown" x="8.5" y="57.5" w="84" h="11.5" z="10" font-size="0.93em"}
-**2.1 · Theory — Spectral PDEs & Parametric (all-at-once) Solutions** *(`arXiv:2611.06552`)*  
+**2.1 · Theory — Spectral MPS Method for Linear Elasticity** *(`arXiv:2611.06552`)*  
 Formulating the linear elasticity coupled PDE via Chebyshev–Galerkin as an MPS/MPO system, solving millions of designs at once with tensor network solvers (DMRG / AMEn), and benchmarks.
 :::
 
@@ -108,7 +108,7 @@ Solving an elastic plate for thousands of load positions all-at-once with our me
 :::
 
 ::: overlay {#div1-title type="markdown" x="8.5" y="31" w="42" h="28" z="10" font-size="0.68em"}
-# Quantum Computing & Quantum-Inspired Compression
+# Quantum Computing & Quantum-Inspired Representations
 :::
 
 ::: overlay {#div1-sub type="markdown" x="8.5" y="61" w="41" h="14" z="10" font-size="0.95em" color="#475569"}
@@ -357,10 +357,8 @@ import numpy as np
 from seemps.state import MPS, Strategy, simplify
 
 x = np.linspace(-1, 1, 2**20)
-psi = MPS.from_vector(np.exp(-(x**2)), [2] * 20)
-psi_c = simplify(psi, Strategy(tolerance=1e-8))
-print(psi.max_bond_dimension(), "->",
-      psi_c.max_bond_dimension())
+ψ = MPS.from_vector(np.exp(-(x**2)), [2] * 20)
+ψ_compress = simplify(ψ, Strategy(tolerance=1e-8))
 ```
 :::
 
@@ -501,7 +499,7 @@ a(\mathbf{u},\mathbf{v}) = \int_\Omega \boldsymbol{\varepsilon}(\mathbf{v}):\mat
 ![](figures/pipeline.svg){fit=contain}
 :::
 
-::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="57.5" w="48.5" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
+::: overlay {#pipe-eqbg type="shape" shape="rectangle" x="5" y="57.5" w="44.5" h="22.5" z="1" fill="#F0F4FA" stroke="#C5D5E8" stroke-width="1.2" rx="10"}
 :::
 
 ::: overlay {#pipe-eqacc type="shape" shape="rectangle" x="5" y="57.5" w="0.8" h="22.5" z="2" fill="#2B5B84" stroke="none"}
@@ -520,11 +518,11 @@ b_\mu &= G\,\hat{f}_\mu
 $$
 :::
 
-::: overlay {#pipe-eqRH type="markdown" x="56.5" y="57.5" w="39" h="6" z="10" font-size="0.82em"}
+::: overlay {#pipe-eqRH type="markdown" x="52.5" y="57.5" w="39" h="6" z="10" font-size="0.82em"}
 ### Building blocks
 :::
 
-::: overlay {#pipe-eqR type="markdown" x="56.5" y="64.5" w="39" h="22" z="10" font-size="0.78em"}
+::: overlay {#pipe-eqR type="markdown" x="52.5" y="64.5" w="39" h="22" z="10" font-size="0.87em"}
 - $D_\alpha$: Chebyshev differentiation MPO along coordinate $\alpha$
 - $Q(\hat{a})$: multiplication MPO by spectral coefficient $\hat{a}$
 - $G$: Chebyshev Gram (overlap) MPO
@@ -680,7 +678,7 @@ The MPS formulation is a starting point toward **quantum spectral PDE solvers** 
 :::
 
 ::: overlay {#div22-title type="markdown" x="8.5" y="31" w="48" h="28" z="10" font-size="0.68em"}
-# Hands-on Live Demo with SeeMPS
+# Parametric Linear Elasticity Live Demo with SeeMPS
 :::
 
 ::: overlay {#div22-sub type="markdown" x="8.5" y="61" w="48" h="12" z="10" font-size="0.90em" color="#475569"}
